@@ -62,8 +62,7 @@ std::optional<double> safe_divide(double numerator, double denominator) {
   return numerator / denominator;
 }
 
-int get_or_default(const std::map<std::string, int>& values, const std::string& key,
-                   int fallback) {
+int get_or_default(const std::map<std::string, int>& values, const std::string& key, int fallback) {
   const auto it = values.find(key);
   return it == values.end() ? fallback : it->second;
 }
@@ -81,7 +80,9 @@ TempFile::TempFile(std::string path, std::string contents) : path_(std::move(pat
   }
 }
 
-TempFile::~TempFile() { remove_file(); }
+TempFile::~TempFile() {
+  remove_file();
+}
 
 TempFile::TempFile(TempFile&& other) noexcept : path_(std::move(other.path_)) {
   other.path_.clear();  // the moved-from object must not delete our file
@@ -109,7 +110,8 @@ void TempFile::remove_file() noexcept {
   path_.clear();
 }
 
-FileHandle::FileHandle(std::string path) : path_(std::move(path)), stream_(path_, std::ios::binary) {
+FileHandle::FileHandle(std::string path)
+    : path_(std::move(path)), stream_(path_, std::ios::binary) {
   if (!stream_) throw std::runtime_error("FileHandle: cannot open " + path_);
 }
 

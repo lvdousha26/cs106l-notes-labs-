@@ -6,12 +6,14 @@
 
 namespace {
 
-bool starts_with_s(const std::string& word) { return !word.empty() && word.front() == 's'; }
+bool starts_with_s(const std::string& word) {
+  return !word.empty() && word.front() == 's';
+}
 
 }  // namespace
 
 int main() {
-  const std::vector<std::string> words = {"stream",   "string", "vector", "map",   "set",
+  const std::vector<std::string> words = {"stream",    "string", "vector", "map",  "set",
                                           "algorithm", "stack",  "queue",  "sort", "stable"};
   std::cout << "words:";
   for (const auto& word : words) std::cout << ' ' << word;
@@ -20,8 +22,8 @@ int main() {
   // 1. A lambda that captures a local by value.
   // 刻意写成非 const：const 整型常量可能不需要被捕获（clang 会警告）。
   std::size_t min_length = 6;
-  const auto long_words =
-      cs106l::filter_words(words, [min_length](const std::string& w) { return w.size() >= min_length; });
+  const auto long_words = cs106l::filter_words(
+      words, [min_length](const std::string& w) { return w.size() >= min_length; });
   std::cout << "length >= " << min_length << ":";
   for (const auto& word : long_words) std::cout << ' ' << word;
   std::cout << '\n';

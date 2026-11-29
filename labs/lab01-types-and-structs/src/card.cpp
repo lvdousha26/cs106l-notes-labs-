@@ -119,9 +119,13 @@ int rank_value(Rank rank) noexcept {
   }
 }
 
-void Hand::add(Card card) { cards_.push_back(card); }
+void Hand::add(Card card) {
+  cards_.push_back(card);
+}
 
-void Hand::clear() noexcept { cards_.clear(); }
+void Hand::clear() noexcept {
+  cards_.clear();
+}
 
 int Hand::best_total() const noexcept {
   int total = 0;

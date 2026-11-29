@@ -1,15 +1,17 @@
 #include "range_algorithms.hpp"
 
 #include <algorithm>
-#include <charconv>
 #include <cctype>
+#include <charconv>
 #include <numeric>
 #include <system_error>
 
 namespace cs106l {
 namespace {
 
-bool is_separator(char ch) { return ch == ',' || std::isspace(static_cast<unsigned char>(ch)) != 0; }
+bool is_separator(char ch) {
+  return ch == ',' || std::isspace(static_cast<unsigned char>(ch)) != 0;
+}
 
 }  // namespace
 

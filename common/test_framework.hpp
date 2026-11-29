@@ -126,8 +126,8 @@ void CheckThrows(Callable&& callable, const char* expr, const char* file, int li
   } catch (const Exception&) {
     threw_expected = true;
   } catch (const std::exception& e) {
-    Fail(file, line, std::string("CHECK_THROWS(") + expr +
-                         "): threw the wrong exception type: " + e.what());
+    Fail(file, line,
+         std::string("CHECK_THROWS(") + expr + "): threw the wrong exception type: " + e.what());
   } catch (...) {
     Fail(file, line, std::string("CHECK_THROWS(") + expr + "): threw a non-std exception");
   }
@@ -142,22 +142,20 @@ void CheckThrows(Callable&& callable, const char* expr, const char* file, int li
 #define TESTFW_DETAIL_CONCAT(a, b) TESTFW_DETAIL_CONCAT_IMPL(a, b)
 
 // Defines a test function and registers it through a file-scope static object.
-#define TEST(suite, name)                                                              \
-  static void TESTFW_DETAIL_CONCAT(testfw_body_, __LINE__)();                          \
-  static ::testfw::Registrar TESTFW_DETAIL_CONCAT(testfw_reg_, __LINE__)(              \
-      #suite, #name, &TESTFW_DETAIL_CONCAT(testfw_body_, __LINE__));                   \
+#define TEST(suite, name)                                                 \
+  static void TESTFW_DETAIL_CONCAT(testfw_body_, __LINE__)();             \
+  static ::testfw::Registrar TESTFW_DETAIL_CONCAT(testfw_reg_, __LINE__)( \
+      #suite, #name, &TESTFW_DETAIL_CONCAT(testfw_body_, __LINE__));      \
   static void TESTFW_DETAIL_CONCAT(testfw_body_, __LINE__)()
 
-#define CHECK(cond)                                                             \
-  do {                                                                          \
-    if (!(cond)) ::testfw::Fail(__FILE__, __LINE__, "CHECK(" #cond ")");        \
+#define CHECK(cond)                                                      \
+  do {                                                                   \
+    if (!(cond)) ::testfw::Fail(__FILE__, __LINE__, "CHECK(" #cond ")"); \
   } while (false)
 
-#define CHECK_EQ(left, right) \
-  ::testfw::CheckEq((left), (right), #left, #right, __FILE__, __LINE__)
+#define CHECK_EQ(left, right) ::testfw::CheckEq((left), (right), #left, #right, __FILE__, __LINE__)
 
-#define CHECK_NE(left, right) \
-  ::testfw::CheckNe((left), (right), #left, #right, __FILE__, __LINE__)
+#define CHECK_NE(left, right) ::testfw::CheckNe((left), (right), #left, #right, __FILE__, __LINE__)
 
 #define CHECK_NEAR(left, right, tolerance) \
   ::testfw::CheckNear((left), (right), (tolerance), #left, #right, __FILE__, __LINE__)

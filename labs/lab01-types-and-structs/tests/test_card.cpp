@@ -13,13 +13,14 @@ using cs106l::Suit;
 
 namespace {
 
-Card make(Rank rank, Suit suit = Suit::Spades) { return Card{rank, suit}; }
+Card make(Rank rank, Suit suit = Suit::Spades) {
+  return Card{rank, suit};
+}
 
 }  // namespace
 
 TEST(Types, EnumClassDoesNotConvertToInt) {
-  static_assert(!std::is_convertible_v<Suit, int>,
-                "enum class must not implicitly convert to int");
+  static_assert(!std::is_convertible_v<Suit, int>, "enum class must not implicitly convert to int");
   static_assert(std::is_same_v<std::underlying_type_t<Rank>, int>);
   CHECK(true);
 }

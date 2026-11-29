@@ -24,9 +24,9 @@
 namespace cs106l {
 
 struct LogEntry {
-  int line = 0;        // 1-based physical line number in the input
-  std::string level;   // first whitespace-delimited field, e.g. "INFO"
-  std::string message; // the rest of the line, trimmed
+  int line = 0;         // 1-based physical line number in the input
+  std::string level;    // first whitespace-delimited field, e.g. "INFO"
+  std::string message;  // the rest of the line, trimmed
 };
 
 // Removes leading/trailing whitespace (including '\r', so CRLF input works).

@@ -32,16 +32,15 @@ int main(int argc, char** argv) {
   for (std::size_t index : negatives) std::cout << ' ' << index;
   std::cout << '\n';
 
-  const auto evens = cs106l::collect_if(values.begin(), values.end(),
-                                        [](int value) { return value % 2 == 0; });
+  const auto evens =
+      cs106l::collect_if(values.begin(), values.end(), [](int value) { return value % 2 == 0; });
   std::cout << "evens:";
   for (int value : evens) std::cout << ' ' << value;
   std::cout << '\n';
 
   // The custom range is just an iterator pair, so <numeric> accepts it.
   const cs106l::IntRange range(1, 11);
-  std::cout << "sum 1..10 via IntRange: "
-            << std::accumulate(range.begin(), range.end(), 0) << '\n';
+  std::cout << "sum 1..10 via IntRange: " << std::accumulate(range.begin(), range.end(), 0) << '\n';
   std::cout << "IntRange size: " << range.size() << '\n';
   return 0;
 }

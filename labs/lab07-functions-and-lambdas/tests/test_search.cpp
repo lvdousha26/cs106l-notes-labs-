@@ -16,13 +16,13 @@ using cs106l::word_frequencies;
 
 namespace {
 
-bool is_short(const std::string& word) { return word.size() <= 3; }
+bool is_short(const std::string& word) {
+  return word.size() <= 3;
+}
 
 struct StartsWith {
   char letter;
-  bool operator()(const std::string& word) const {
-    return !word.empty() && word.front() == letter;
-  }
+  bool operator()(const std::string& word) const { return !word.empty() && word.front() == letter; }
 };
 
 const std::vector<std::string> kWords = {"alpha", "be", "cat", "delta", "e", "fox"};
@@ -31,9 +31,8 @@ const std::vector<std::string> kWords = {"alpha", "be", "cat", "delta", "e", "fo
 
 TEST(Lambdas, FilterWithCapturedThreshold) {
   std::size_t min_length = 3;  // non-const: the capture must be real
-  const auto long_words = filter_words(kWords, [min_length](const std::string& word) {
-    return word.size() >= min_length;
-  });
+  const auto long_words = filter_words(
+      kWords, [min_length](const std::string& word) { return word.size() >= min_length; });
   CHECK_EQ(long_words, (std::vector<std::string>{"alpha", "cat", "delta", "fox"}));
 }
 
@@ -45,7 +44,9 @@ TEST(Lambdas, FilterWithFunctionPointerAndFunctor) {
 
 TEST(Lambdas, CaptureByValueIsASnapshot) {
   int limit = 2;
-  auto below = [limit](int value) { return value < limit; };
+  auto below = [limit](int value) {
+    return value < limit;
+  };
   limit = 100;  // the lambda already copied the old value
   CHECK(below(1));
   CHECK(!below(50));
@@ -64,9 +65,7 @@ TEST(Lambdas, MutableCaptureKeepsStateInsideTheClosure) {
 
 TEST(Lambdas, ClosuresOutliveTheirFactory) {
   std::function<int(int)> twice;
-  {
-    twice = make_multiplier(2);
-  }  // no dangling: `factor` was copied into the closure
+  { twice = make_multiplier(2); }  // no dangling: `factor` was copied into the closure
   CHECK_EQ(twice(21), 42);
   CHECK_EQ(make_multiplier(0)(123), 0);
   CHECK_EQ(make_multiplier(-3)(4), -12);

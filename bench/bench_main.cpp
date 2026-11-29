@@ -17,11 +17,11 @@
 #include <chrono>
 #include <cstdint>
 #include <cstring>
+#include <deque>
 #include <iomanip>
 #include <iostream>
 #include <limits>
 #include <list>
-#include <deque>
 #include <map>
 #include <memory>
 #include <numeric>
@@ -64,8 +64,7 @@ std::vector<Measurement>& Results() {
 
 void Record(std::string suite, std::string name, double value, std::string unit,
             std::uint64_t ops) {
-  Results().push_back(
-      Measurement{std::move(suite), std::move(name), value, std::move(unit), ops});
+  Results().push_back(Measurement{std::move(suite), std::move(name), value, std::move(unit), ops});
 }
 
 // Returns the best (minimum) total time in nanoseconds for one execution of
@@ -277,7 +276,8 @@ struct ThrowingMove {
     return *this;
   }
   // Deliberately *not* noexcept: move_if_noexcept will now prefer the copy.
-  // NOLINTNEXTLINE(performance-noexcept-move-constructor) -- the missing noexcept is the experiment.
+  // (This is the whole point of the benchmark, hence the NOLINT.)
+  // NOLINTNEXTLINE(performance-noexcept-move-constructor)
   ThrowingMove(ThrowingMove&& other) : data(std::move(other.data)), size(other.size) { ++moves; }
   // NOLINTNEXTLINE(performance-noexcept-move-constructor)
   ThrowingMove& operator=(ThrowingMove&& other) {
@@ -346,8 +346,7 @@ void BenchStringCopy() {
       std::vector<std::string> copy = source;
       const auto stop = std::chrono::steady_clock::now();
       DoNotOptimize(copy.size());
-      const double ns =
-          std::chrono::duration<double, std::nano>(stop - start).count() / kStrings;
+      const double ns = std::chrono::duration<double, std::nano>(stop - start).count() / kStrings;
       best = std::min(best, ns);
     }
     Record("string", "copy 20k strings of length " + std::to_string(length), best, "ns/string",
@@ -359,7 +358,9 @@ void BenchStringCopy() {
 // 6. Comparator type: lambda vs function pointer
 // ---------------------------------------------------------------------------
 
-bool LessByValue(int a, int b) { return a < b; }
+bool LessByValue(int a, int b) {
+  return a < b;
+}
 
 void BenchSort() {
   constexpr std::size_t kElements = 200'000;
@@ -385,8 +386,7 @@ void BenchSort() {
     return best;
   };
 
-  Record("sort", "sort 200k int with std::less", time_sort(std::less<int>{}), "ms/sort",
-         kElements);
+  Record("sort", "sort 200k int with std::less", time_sort(std::less<int>{}), "ms/sort", kElements);
   Record("sort", "sort 200k int with lambda", time_sort([](int a, int b) { return a < b; }),
          "ms/sort", kElements);
   Record("sort", "sort 200k int with function pointer", time_sort(&LessByValue), "ms/sort",
@@ -411,16 +411,16 @@ void ReportFacts() {
   Record("facts", "sizeof(std::string)", static_cast<double>(sizeof(std::string)), "B", 1);
   Record("facts", "sizeof(std::optional<int>)", static_cast<double>(sizeof(std::optional<int>)),
          "B", 1);
-  Record("facts", "sizeof(std::unique_ptr<int>)",
-         static_cast<double>(sizeof(std::unique_ptr<int>)), "B", 1);
-  Record("facts", "sizeof(std::shared_ptr<int>)",
-         static_cast<double>(sizeof(std::shared_ptr<int>)), "B", 1);
+  Record("facts", "sizeof(std::unique_ptr<int>)", static_cast<double>(sizeof(std::unique_ptr<int>)),
+         "B", 1);
+  Record("facts", "sizeof(std::shared_ptr<int>)", static_cast<double>(sizeof(std::shared_ptr<int>)),
+         "B", 1);
   Record("facts", "sizeof(std::vector<int>)", static_cast<double>(sizeof(std::vector<int>)), "B",
          1);
-  Record("facts", "sizeof(std::map<int,int>)", static_cast<double>(sizeof(std::map<int, int>)),
-         "B", 1);
-  Record("facts", "libstdc++ SSO capacity (chars)",
-         static_cast<double>(DetectSsoCapacity()), "chars", 1);
+  Record("facts", "sizeof(std::map<int,int>)", static_cast<double>(sizeof(std::map<int, int>)), "B",
+         1);
+  Record("facts", "libstdc++ SSO capacity (chars)", static_cast<double>(DetectSsoCapacity()),
+         "chars", 1);
 }
 
 // ---------------------------------------------------------------------------
@@ -447,7 +447,8 @@ std::string EnvironmentLine() {
 }
 
 void PrintTable() {
-  std::cout << "suite            case                                                  value  unit\n";
+  std::cout
+      << "suite            case                                                  value  unit\n";
   std::cout << "-------------------------------------------------------------------------------\n";
   for (const Measurement& m : Results()) {
     std::cout << std::left << std::setw(17) << m.suite << std::setw(48) << m.name << std::right
@@ -459,8 +460,8 @@ void PrintTable() {
 void PrintCsv() {
   std::cout << "suite,case,value,unit,ops\n";
   for (const Measurement& m : Results()) {
-    std::cout << m.suite << ',' << '"' << m.name << '"' << ',' << std::fixed
-              << std::setprecision(3) << m.value << ',' << m.unit << ',' << m.ops << '\n';
+    std::cout << m.suite << ',' << '"' << m.name << '"' << ',' << std::fixed << std::setprecision(3)
+              << m.value << ',' << m.unit << ',' << m.ops << '\n';
   }
 }
 
@@ -481,8 +482,8 @@ int main(int argc, char** argv) {
       std::size_t start = 0;
       while (start <= list.size()) {
         const std::size_t comma = list.find(',', start);
-        skip.push_back(list.substr(start, comma == std::string::npos ? std::string::npos
-                                                                     : comma - start));
+        skip.push_back(
+            list.substr(start, comma == std::string::npos ? std::string::npos : comma - start));
         if (comma == std::string::npos) break;
         start = comma + 1;
       }

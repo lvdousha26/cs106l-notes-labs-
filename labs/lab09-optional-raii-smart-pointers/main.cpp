@@ -18,7 +18,8 @@ int main() {
 
   std::cout << "to_int(\"42\")   = " << cs106l::to_int("42").value_or(-1) << '\n';
   std::cout << "to_int(\" 42\")  = " << cs106l::to_int(" 42").value_or(-1) << " (rejected)\n";
-  std::cout << "1/0             = " << cs106l::safe_divide(1.0, 0.0).value_or(-1.0) << " (nullopt)\n";
+  std::cout << "1/0             = " << cs106l::safe_divide(1.0, 0.0).value_or(-1.0)
+            << " (nullopt)\n";
 
   // 2. RAII: the file disappears when `temp` goes out of scope, on every path.
   {

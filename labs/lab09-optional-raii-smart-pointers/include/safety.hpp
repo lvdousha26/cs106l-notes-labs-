@@ -42,8 +42,7 @@ std::optional<int> to_int(std::string_view text);
 std::optional<double> safe_divide(double numerator, double denominator);
 
 // Missing key is normal, not exceptional.
-int get_or_default(const std::map<std::string, int>& values, const std::string& key,
-                   int fallback);
+int get_or_default(const std::map<std::string, int>& values, const std::string& key, int fallback);
 
 // Owns a file on disk: created in the constructor, removed in the destructor.
 class TempFile {

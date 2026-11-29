@@ -32,8 +32,7 @@ int main() {
 
   std::cout << "clamp_value(12, 0, 10)   = " << cs106l::clamp_value(12, 0, 10) << '\n';
   std::cout << "clamp_value(-0.5, 0, 1)  = " << cs106l::clamp_value(-0.5, 0.0, 1.0) << '\n';
-  std::cout << "clamp_value(\"m\", \"a\", \"z\") = " << cs106l::clamp_value(std::string("m"), std::string("a"),
-                                                         std::string("z"))
-            << '\n';
+  std::cout << "clamp_value(\"m\", \"a\", \"z\") = "
+            << cs106l::clamp_value(std::string("m"), std::string("a"), std::string("z")) << '\n';
   return 0;
 }

@@ -3,8 +3,15 @@ Standard: c++20
 ColumnLimit: 100
 IndentWidth: 2
 AccessModifierOffset: -1
+
+# Short one-line guards are idiomatic in this codebase (`if (!ok) return;`);
+# only expand them when there is an else branch.
+AllowShortIfStatementsOnASingleLine: WithoutElse
 AllowShortFunctionsOnASingleLine: Inline
-AllowShortIfStatementsOnASingleLine: Never
+AllowShortLambdasOnASingleLine: Inline
+AllowShortBlocksOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: false
+
 DerivePointerAlignment: false
 PointerAlignment: Left
 IncludeBlocks: Preserve

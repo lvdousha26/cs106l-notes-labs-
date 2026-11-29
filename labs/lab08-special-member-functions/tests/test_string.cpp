@@ -163,7 +163,7 @@ TEST(StringOps, LiveInstanceCounterBalances) {
   const long long before = String::live_instances();
   {
     String a("a");
-    String b = a;         // copy
+    String b = a;             // copy
     String c = std::move(b);  // move
     std::vector<String> v;
     v.push_back(a);

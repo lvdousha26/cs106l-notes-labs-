@@ -10,14 +10,13 @@ namespace cs106l {
 std::string Money::to_string() const {
   const bool negative = cents_ < 0;
   // -LLONG_MIN overflows, so compute the magnitude in unsigned arithmetic.
-  const unsigned long long magnitude =
-      negative ? static_cast<unsigned long long>(-(cents_ + 1)) + 1ULL
-               : static_cast<unsigned long long>(cents_);
+  const unsigned long long magnitude = negative
+                                           ? static_cast<unsigned long long>(-(cents_ + 1)) + 1ULL
+                                           : static_cast<unsigned long long>(cents_);
 
   std::ostringstream os;
   if (negative) os << '-';
-  os << "CNY " << magnitude / 100 << '.' << std::setfill('0') << std::setw(2)
-     << magnitude % 100;
+  os << "CNY " << magnitude / 100 << '.' << std::setfill('0') << std::setw(2) << magnitude % 100;
   return os.str();
 }
 
@@ -45,7 +44,9 @@ Account& Account::operator=(const Account& other) {
   return *this;
 }
 
-Account::~Account() { --live_count_; }
+Account::~Account() {
+  --live_count_;
+}
 
 void Account::deposit(Money amount) {
   if (amount.cents() <= 0) {
@@ -60,8 +61,8 @@ void Account::withdraw(Money amount) {
     throw std::invalid_argument("withdraw amount must be positive");
   }
   if (amount > balance_) {
-    throw std::domain_error("insufficient funds: balance " + balance_.to_string() +
-                            ", requested " + amount.to_string());
+    throw std::domain_error("insufficient funds: balance " + balance_.to_string() + ", requested " +
+                            amount.to_string());
   }
   balance_ -= amount;
   history_.push_back(-amount);

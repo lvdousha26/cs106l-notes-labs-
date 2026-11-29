@@ -35,7 +35,8 @@ int main() {
   });
 
   std::cout << std::left << std::setw(6) << "pos" << std::setw(8) << "driver" << std::setw(8)
-            << "laps" << std::setw(10) << "total" << std::setw(10) << "best" << "avg\n";
+            << "laps" << std::setw(10) << "total" << std::setw(10) << "best"
+            << "avg\n";
   int position = 1;
   for (const auto& [driver, entry] : rows) {
     std::cout << std::left << std::setw(6) << position++ << std::setw(8) << driver << std::setw(8)

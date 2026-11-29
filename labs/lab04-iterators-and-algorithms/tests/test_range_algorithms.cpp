@@ -20,8 +20,8 @@ TEST(Iterators, TraitAreCorrect) {
   using Iter = IntRange::iterator;
   static_assert(std::is_same_v<std::iterator_traits<Iter>::value_type, int>);
   static_assert(std::is_same_v<std::iterator_traits<Iter>::difference_type, std::ptrdiff_t>);
-  static_assert(std::is_same_v<std::iterator_traits<Iter>::iterator_category,
-                               std::input_iterator_tag>);
+  static_assert(
+      std::is_same_v<std::iterator_traits<Iter>::iterator_category, std::input_iterator_tag>);
   CHECK_EQ(std::distance(IntRange(0, 7).begin(), IntRange(0, 7).end()), 7);
 }
 
@@ -53,8 +53,8 @@ TEST(Iterators, StandardAlgorithmsAcceptTheRange) {
   CHECK(std::find(range.begin(), range.end(), 15) != range.end());
   CHECK(std::find(range.begin(), range.end(), 99) == range.end());
 
-  const std::vector<int> evens = collect_if(range.begin(), range.end(),
-                                            [](int value) { return value % 2 == 0; });
+  const std::vector<int> evens =
+      collect_if(range.begin(), range.end(), [](int value) { return value % 2 == 0; });
   CHECK_EQ(evens.size(), 5u);
   CHECK_EQ(evens.front(), 10);
   CHECK_EQ(evens.back(), 18);
@@ -71,8 +71,7 @@ TEST(Iterators, CollectIfOnVector) {
 
 TEST(Iterators, IndicesWhereUsesIteratorArithmetic) {
   const std::vector<int> values = {5, -2, 7, -9, 0};
-  CHECK_EQ(indices_where(values, [](int v) { return v < 0; }),
-           (std::vector<std::size_t>{1, 3}));
+  CHECK_EQ(indices_where(values, [](int v) { return v < 0; }), (std::vector<std::size_t>{1, 3}));
   CHECK_EQ(indices_where(values, [](int v) { return v > 100; }).size(), 0u);
 }
 

@@ -45,13 +45,17 @@ std::vector<std::pair<std::string, int>> top_k(const std::map<std::string, int>&
 std::function<int(int)> make_multiplier(int factor) {
   // `factor` is captured by value (the default for a named variable is by
   // value too, but being explicit documents the lifetime reasoning).
-  return [factor](int value) { return factor * value; };
+  return [factor](int value) {
+    return factor * value;
+  };
 }
 
 std::function<int()> make_counter(int start) {
   // Init-capture creates a member initialised from `start`; `mutable` lets the
   // closure modify it, so each counter object has its own state.
-  return [count = start]() mutable { return count++; };
+  return [count = start]() mutable {
+    return count++;
+  };
 }
 
 }  // namespace cs106l

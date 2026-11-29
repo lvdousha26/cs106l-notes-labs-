@@ -23,7 +23,9 @@ bool ColorEnabled() {
 #endif
 }
 
-void Print(const std::string& text) { std::cout << text << '\n'; }
+void Print(const std::string& text) {
+  std::cout << text << '\n';
+}
 
 // Groups failures by (suite, name) so the summary tells you where to look.
 struct Failure {
@@ -60,17 +62,16 @@ int RunAll(int argc, char** argv) {
     } else if (arg.rfind("--filter=", 0) == 0) {
       filter = arg.substr(std::strlen("--filter="));
     } else {
-      std::cerr << "unknown argument: " << arg
-                << "\nusage: " << argv[0] << " [--list] [--filter=<substring>]\n";
+      std::cerr << "unknown argument: " << arg << "\nusage: " << argv[0]
+                << " [--list] [--filter=<substring>]\n";
       return 2;
     }
   }
 
   auto& registry = Registry();
-  std::stable_sort(registry.begin(), registry.end(),
-                   [](const TestCase& a, const TestCase& b) {
-                     return a.suite != b.suite ? a.suite < b.suite : a.name < b.name;
-                   });
+  std::stable_sort(registry.begin(), registry.end(), [](const TestCase& a, const TestCase& b) {
+    return a.suite != b.suite ? a.suite < b.suite : a.name < b.name;
+  });
 
   std::vector<Failure> failures;
   int run = 0;
@@ -133,8 +134,8 @@ int RunAll(int argc, char** argv) {
   }
 
   Print(std::string(ColorEnabled() ? kRed : "") + "[  FAILED  ] " +
-        std::to_string(failures.size()) + " of " + std::to_string(run) + " tests:" +
-        (ColorEnabled() ? kReset : ""));
+        std::to_string(failures.size()) + " of " + std::to_string(run) +
+        " tests:" + (ColorEnabled() ? kReset : ""));
   for (const auto& failure : failures) {
     Print("  " + failure.test);
   }

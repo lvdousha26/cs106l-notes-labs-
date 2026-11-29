@@ -5,9 +5,13 @@
 namespace cs106l {
 namespace {
 
-bool is_space(char ch) { return std::isspace(static_cast<unsigned char>(ch)) != 0; }
+bool is_space(char ch) {
+  return std::isspace(static_cast<unsigned char>(ch)) != 0;
+}
 
-bool is_word_char(char ch) { return std::isalnum(static_cast<unsigned char>(ch)) != 0; }
+bool is_word_char(char ch) {
+  return std::isalnum(static_cast<unsigned char>(ch)) != 0;
+}
 
 }  // namespace
 
