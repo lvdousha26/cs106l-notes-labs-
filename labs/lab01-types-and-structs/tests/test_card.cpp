@@ -1,5 +1,6 @@
 #include "card.hpp"
 
+#include <sstream>
 #include <string>
 #include <type_traits>
 
@@ -44,6 +45,35 @@ TEST(Types, ToStringRoundTrips) {
     CHECK_EQ(cs106l::to_string(*card).substr(0, cs106l::to_string(*card).size() - 1),
              std::string(text.substr(0, text.size() - 1)));
   }
+}
+
+TEST(Types, EveryRankAndSuitRoundTrips) {
+  constexpr const char* kSuitLetters = "CDHS";
+  const cs106l::Suit suits[] = {Suit::Clubs, Suit::Diamonds, Suit::Hearts, Suit::Spades};
+
+  for (int value = 2; value <= 14; ++value) {
+    const auto rank = static_cast<Rank>(value);
+    for (std::size_t i = 0; i < 4; ++i) {
+      const Card card{rank, suits[i]};
+      const std::string text = cs106l::to_string(card);
+      CHECK_EQ(text.back(), kSuitLetters[i]);
+
+      const auto parsed = cs106l::parse_card(text);
+      CHECK(parsed.has_value());
+      CHECK_EQ(parsed->rank, rank);
+      CHECK_EQ(parsed->suit, suits[i]);
+    }
+  }
+
+  // Every suit has a readable name and every rank a short form.
+  for (const Suit suit : suits) CHECK(!cs106l::to_string(suit).empty());
+  for (int value = 2; value <= 14; ++value) {
+    CHECK(!cs106l::to_string(static_cast<Rank>(value)).empty());
+  }
+
+  std::ostringstream os;
+  os << Card{Rank::Jack, Suit::Clubs} << Card{Rank::Ten, Suit::Hearts};
+  CHECK_EQ(os.str(), "JC10H");
 }
 
 TEST(Types, ParseRejectsGarbage) {

@@ -18,7 +18,8 @@ int main() {
   std::cout << "\n\n";
 
   // 1. A lambda that captures a local by value.
-  const std::size_t min_length = 6;
+  // 刻意写成非 const：const 整型常量可能不需要被捕获（clang 会警告）。
+  std::size_t min_length = 6;
   const auto long_words =
       cs106l::filter_words(words, [min_length](const std::string& w) { return w.size() >= min_length; });
   std::cout << "length >= " << min_length << ":";

@@ -36,6 +36,13 @@ TEST(Optional, LevelOrderingIsMeaningful) {
   CHECK_EQ(cs106l::to_string(LogLevel::Error), "ERROR");
 }
 
+TEST(Optional, EveryLevelHasAName) {
+  CHECK_EQ(cs106l::to_string(LogLevel::Debug), "DEBUG");
+  CHECK_EQ(cs106l::to_string(LogLevel::Info), "INFO");
+  CHECK_EQ(cs106l::to_string(LogLevel::Warning), "WARNING");
+  CHECK_EQ(cs106l::to_string(LogLevel::Error), "ERROR");
+}
+
 TEST(Optional, ToIntRequiresTheWholeString) {
   CHECK_EQ(cs106l::to_int("42").value(), 42);
   CHECK_EQ(cs106l::to_int("-7").value(), -7);

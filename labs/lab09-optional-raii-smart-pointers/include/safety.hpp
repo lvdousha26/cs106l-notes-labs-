@@ -95,6 +95,7 @@ class Directory {
   Directory& operator=(const Directory&) = delete;
   Directory(Directory&&) noexcept = default;
   Directory& operator=(Directory&&) noexcept = default;
+  ~Directory() = default;
 
   Directory& add(std::unique_ptr<Directory> child) {
     children_.push_back(std::move(child));

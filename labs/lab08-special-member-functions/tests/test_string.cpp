@@ -58,7 +58,9 @@ TEST(StringCopy, CopyAssignmentIsDeepAndSelfAssignmentIsSafe) {
   b[0] = 'H';
   CHECK_EQ(std::string(a.c_str()), "hello");
 
-  b = b;  // self-assignment must not free the buffer it is about to copy
+  // Go through a reference: `b = b` would trip clang's -Wself-assign-overloaded.
+  String& alias = b;
+  b = alias;  // self-assignment must not free the buffer it is about to copy
   CHECK_EQ(std::string(b.c_str()), "Hello");
 }
 

@@ -30,7 +30,7 @@ const std::vector<std::string> kWords = {"alpha", "be", "cat", "delta", "e", "fo
 }  // namespace
 
 TEST(Lambdas, FilterWithCapturedThreshold) {
-  const std::size_t min_length = 3;
+  std::size_t min_length = 3;  // non-const: the capture must be real
   const auto long_words = filter_words(kWords, [min_length](const std::string& word) {
     return word.size() >= min_length;
   });
