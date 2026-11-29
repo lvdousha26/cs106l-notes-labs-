@@ -152,7 +152,7 @@ String& operator=(String&& other) noexcept {
 3. **自移动赋值要防**：`s = std::move(s)` 虽然少见，但不防就是双重释放。
 
 > **实测**：`std::vector` 扩容 10 万次 `emplace_back`，移动构造标 `noexcept` 时
-> 167 ns/元素，不标时 356 ns/元素——后者在扩容时执行的是**拷贝**。
+> 约 160 ns/元素，不标时约 340 ns/元素（约 2.2×）——后者在扩容时执行的是**拷贝**。
 > 数据与复现脚本见 [`docs/benchmarks.md`](../docs/benchmarks.md) 的 `noexcept-move` 组。
 
 ## `= default` 与 `= delete`

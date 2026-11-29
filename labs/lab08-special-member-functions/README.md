@@ -13,6 +13,10 @@
 4. `noexcept`：让 `std::vector` 扩容时**敢用移动**而不是退化成拷贝；
 5. 用计数器把「拷贝了几次、移动了几次」变成可观测的事实。
 
+> **实测**：移动构造标 `noexcept` 时，`vector` 扩容 10 万元素约 160 ns/元素；
+> 不标时约 340 ns/元素——`move_if_noexcept` 退化成拷贝。见
+> [`docs/benchmarks.md`](../../docs/benchmarks.md) 的 `noexcept-move` 组。
+
 ## 规格
 
 接口见 [`include/string.hpp`](include/string.hpp)。

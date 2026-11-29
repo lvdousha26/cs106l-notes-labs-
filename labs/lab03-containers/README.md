@@ -14,6 +14,9 @@
 | 维护实时排行榜 | `std::set<pair<int,string>>` | 插入 O(log n)，遍历即有序 |
 | 「有没有这个人」 | `std::set<string>` / `unordered_set` | O(log n) / 均摊 O(1) |
 
+> **实测**：本机数据里，遍历 200 万元素 `list` 比 `vector` 慢约 26×，2 万次头部插入
+> `vector` 比 `deque` 慢约 780×。数字与脚本见 [`docs/benchmarks.md`](../../docs/benchmarks.md)。
+
 ## 规格
 
 接口见 [`include/race_stats.hpp`](include/race_stats.hpp)。

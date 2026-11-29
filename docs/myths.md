@@ -61,15 +61,15 @@ auto proxy = flags[0];       // 代理对象：容器销毁后悬垂
 没有资源可转移时，移动和拷贝一样贵：`std::array<int, 4>` 要逐元素移动；短 `std::string` 走 SSO，
 移动退化成复制那十几个字节。
 
-> 证据：[`benchmarks.md`](benchmarks.md) 的 `string` 组：长度 15 的字符串拷贝 2.7 ns/个，
-> 长度 16 跳到 30.9 ns/个——跨过 SSO 边界才需要堆分配。
+> 证据：[`benchmarks.md`](benchmarks.md) 的 `string` 组：长度 15 的字符串拷贝约 2.7 ns/个，
+> 长度 16 跳到约 29 ns/个（约 11×）——跨过 SSO 边界才需要堆分配。
 
 ## 6. `noexcept` 只是文档注释
 
 它改变**标准库的行为**：`std::vector` 扩容用 `move_if_noexcept`，移动构造不标 `noexcept` 就退化成拷贝。
 
 > 证据：`bench` 的 `noexcept-move` 组，两类元素各 10 万次 `emplace_back`：
-> 不标 `noexcept` 的一组在扩容时执行的是拷贝，耗时约 2.1×。
+> 不标 `noexcept` 的一组在扩容时执行的是拷贝，耗时约 2.2×。
 
 ## 7. `std::endl` 就是换行
 
@@ -126,7 +126,8 @@ std::string good() { return std::string("local"); }        // C++17 保证省略
 找到插入位置本身就是 O(n)，而每个节点还要单独 `new`。小对象、顺序访问时 `vector` 通常更快。
 
 > 证据：[`benchmarks.md`](benchmarks.md) 的 `front-insert` 组：2 万次头部插入，
-> `deque` 0.74 ns/次、`list` 36.7 ns/次（约 50×）、`vector` 576 ns/次（每次搬移全部元素）。
+> `deque` 约 0.7 ns/次、`list` 约 36 ns/次（约 50×）、`vector` 约 570 ns/次（约 780×，
+> 因为每次插入都要搬移全部元素）。
 
 ## 12. 数组作为参数会保留大小
 
@@ -188,8 +189,8 @@ s.size();      // 合法调用，返回值未指定（libstdc++ 通常是 0）
 
 `std::function` 是类型擦除：一次间接调用 + 捕获超限时的堆分配，通常无法内联。
 
-> 证据：[`benchmarks.md`](benchmarks.md) 的 `sort` 组：20 万整数排序，lambda 8.05 ms，
-> 函数指针 10.98 ms（约 1.4×）——间接调用连一次排序都能拖慢 30%。
+> 证据：[`benchmarks.md`](benchmarks.md) 的 `sort` 组：20 万整数排序，lambda 约 7.9 ms，
+> 函数指针约 11.3 ms（约 1.4×）——间接调用连一次排序都能拖慢三成。
 
 ## 17. `string_view` 可以放心存起来
 
