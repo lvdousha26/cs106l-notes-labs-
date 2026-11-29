@@ -144,19 +144,32 @@ const std::string& bad() {
 }
 ```
 
-生命周期延长只发生在**用 prvalue 临时对象直接初始化引用变量**时：
+生命周期延长的准确规则是：**引用绑定到临时对象（或临时对象的子对象）时，完整对象的生命周期
+延长到引用的生命周期结束**。下面三种情况**不在**延长范围内，必须自己保证存活：
 
 ```cpp
-const std::string& a = std::string("ok");          // 延长：临时 string 本身被绑定
-const std::string& b = get_string().substr(0, 3);  // 延长：substr 返回 prvalue string
+const std::string& a = std::string("ok");           // 延长
+const std::string& b = get_string().substr(0, 3);   // 延长：substr 返回 prvalue
 
 struct S { std::string name; };
-const std::string& c = S{"x"}.name;   // 不延长！绑定的是临时 S 的成员，S 在本行末销毁
-const std::string& d = *std::make_unique<std::string>("x");  // 不延长：unique_ptr 销毁后悬垂
+const std::string& c = S{"x"}.name;                 // 延长：S 是被绑定子对象的「完整对象」
+
+const std::string& d = *std::make_unique<std::string>("x");  // 不延长：绑定的是堆对象，不是临时对象
+
+struct Holder {
+  const std::string& ref;
+  explicit Holder(const std::string& r) : ref(r) {}  // 不延长：构造结束，临时对象即销毁
+};
+Holder h(std::string("temp"));                       // h.ref 悬垂
 ```
 
-判断标准：**被绑定的那个临时对象本身**才会延长。如果引用绑定的是临时对象的成员、
-或者解引用一个临时智能指针得到的结果，临时对象在完整表达式结束时销毁，引用就悬垂。
+判断标准：**临时对象的完整对象**会被延长（包括通过成员访问拿到的子对象）；
+「用临时对象初始化引用成员」只保证到构造函数结束，「解引用临时智能指针」则完全没有延长。
+
+```cpp
+// 用析构函数的打印时机可以亲眼确认：
+// case 1（绑定成员）会先打印 "still alive"，之后才打印 "~S()" —— 说明 S 被延长了。
+```
 
 ### 引用成员与赋值语义
 
