@@ -1,0 +1,10 @@
+# sample.log — a tiny log used by the lab02 demo.
+# The WARN line below uses a CRLF line ending on purpose: the parser must
+# strip '\r' before comparing strings.
+# Blank lines and comment lines are skipped but still consume a line number.
+INFO  boot ok
+WARN  disk 87% full
+ERROR write failed: disk full
+INFO  retry scheduled
+ERROR write failed: disk full
+INFO  cache warm: 128 entries
