@@ -57,8 +57,8 @@ for (int i = 0; i < 1000; ++i) l.push_back(i);   // 每个节点一次分配，�
 ```
 
 > **实测**（本机数据，脚本见 [`docs/benchmarks.md`](../docs/benchmarks.md)）：
-> 遍历 200 万个 `int`，`vector` 约 0.27 ns/元素、`list` 约 7 ns/元素（约 26×）；
-> 2 万次头部插入，`deque` 约 0.7 ns/次、`list` 约 36 ns/次、`vector` 约 570 ns/次。
+> 遍历 200 万个 `int`，`list` 比 `vector` 慢约 25–30×；
+> 2 万次头部插入，`vector` 比 `deque` 慢约 800×，`list` 比 `deque` 慢约 50×。
 > 数量级差距不是「实现细节」，而是选型决策。
 
 ### `push_back` vs `emplace_back`

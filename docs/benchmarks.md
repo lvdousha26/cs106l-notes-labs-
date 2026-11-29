@@ -1,7 +1,7 @@
 # 微基准：本仓库的性能主张都可以复现
 
 > 本文件由 `python scripts/bench.py` **自动生成**，请勿手改。
-> 最近一次运行：2026-11-29 23:19 ｜ 机器：Windows 11 / AMD64 / AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD
+> 最近一次运行：2026-11-29 23:52 ｜ 机器：Windows 11 / AMD64 / AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD
 > 工具链：GCC 13.2.0 | C++20 | 64-bit | 16 hw threads | NDEBUG
 
 这里的数字只回答一个问题：**两个实现谁更快、大致快多少**。
@@ -26,13 +26,13 @@ cmake -S . -B build-bench -DCMAKE_BUILD_TYPE=Release && cmake --build build-benc
 
 | 对比 | 倍数 | 单位 | 原因 |
 |------|------|------|------|
-| 遍历：list / vector | **25.8×** | ns/elem | 连续内存的缓存局部性 |
-| 头部插入：vector / deque | **774.6×** | ns/insert | vector 头部插入要搬移全部元素 |
-| 头部插入：list / deque | **49.3×** | ns/insert | list 每插一个节点就分配一次 |
-| 查找：map / unordered_map | **33.3×** | ns/lookup | 树高 log n vs 哈希均摊 O(1) |
-| 扩容：不 reserve / reserve | **1.7×** | ns/elem | 重复分配 + 搬移旧元素 |
-| 扩容：移动构造不 noexcept / noexcept | **2.2×** | ns/elem | move_if_noexcept 退化为拷贝 |
-| string 拷贝：长度 16 / 15 | **10.8×** | ns/string | SSO 边界：一旦超过就堆分配 |
+| 遍历：list / vector | **28.8×** | ns/elem | 连续内存的缓存局部性 |
+| 头部插入：vector / deque | **797.6×** | ns/insert | vector 头部插入要搬移全部元素 |
+| 头部插入：list / deque | **51.7×** | ns/insert | list 每插一个节点就分配一次 |
+| 查找：map / unordered_map | **36.3×** | ns/lookup | 树高 log n vs 哈希均摊 O(1) |
+| 扩容：不 reserve / reserve | **1.8×** | ns/elem | 重复分配 + 搬移旧元素 |
+| 扩容：移动构造不 noexcept / noexcept | **2.1×** | ns/elem | move_if_noexcept 退化为拷贝 |
+| string 拷贝：长度 16 / 15 | **9.8×** | ns/string | SSO 边界：一旦超过就堆分配 |
 | 排序比较器：函数指针 / lambda | **1.4×** | ms/sort | 间接调用无法内联 |
 
 ### 编译期就能确定的事实
@@ -52,23 +52,23 @@ cmake -S . -B build-bench -DCMAKE_BUILD_TYPE=Release && cmake --build build-benc
 | suite | case | value | unit |
 |-------|------|-------|------|
 | sequence | traverse vector (2M int) | 0.27 | ns/elem |
-| sequence | traverse deque (2M int) | 0.42 | ns/elem |
-| sequence | traverse list (2M int) | 6.85 | ns/elem |
-| front-insert | 20k inserts at front: vector | 569 | ns/insert |
-| front-insert | 20k inserts at front: deque | 0.73 | ns/insert |
-| front-insert | 20k inserts at front: list | 36.2 | ns/insert |
-| lookup | 2M hits in map (200k keys) | 150 | ns/lookup |
-| lookup | 2M hits in unordered_map (200k keys) | 4.52 | ns/lookup |
-| growth | 1M push_back without reserve | 1.68 | ns/elem |
+| sequence | traverse deque (2M int) | 0.43 | ns/elem |
+| sequence | traverse list (2M int) | 7.63 | ns/elem |
+| front-insert | 20k inserts at front: vector | 570 | ns/insert |
+| front-insert | 20k inserts at front: deque | 0.71 | ns/insert |
+| front-insert | 20k inserts at front: list | 37.0 | ns/insert |
+| lookup | 2M hits in map (200k keys) | 176 | ns/lookup |
+| lookup | 2M hits in unordered_map (200k keys) | 4.85 | ns/lookup |
+| growth | 1M push_back without reserve | 1.72 | ns/elem |
 | growth | 1M push_back with reserve | 0.97 | ns/elem |
-| noexcept-move | vector<NoexceptMove> growth (no copies) | 157 | ns/elem |
-| noexcept-move | vector<ThrowingMove> growth (copies on reallocation) | 337 | ns/elem |
-| string | copy 20k strings of length 7 | 2.04 | ns/string |
-| string | copy 20k strings of length 15 | 2.71 | ns/string |
-| string | copy 20k strings of length 16 | 29.3 | ns/string |
-| string | copy 20k strings of length 64 | 39.3 | ns/string |
-| string | copy 20k strings of length 1024 | 260 | ns/string |
-| sort | sort 200k int with std::less | 7.89 | ms/sort |
+| noexcept-move | vector<NoexceptMove> growth (no copies) | 171 | ns/elem |
+| noexcept-move | vector<ThrowingMove> growth (copies on reallocation) | 364 | ns/elem |
+| string | copy 20k strings of length 7 | 2.05 | ns/string |
+| string | copy 20k strings of length 15 | 2.93 | ns/string |
+| string | copy 20k strings of length 16 | 28.7 | ns/string |
+| string | copy 20k strings of length 64 | 42.7 | ns/string |
+| string | copy 20k strings of length 1024 | 278 | ns/string |
+| sort | sort 200k int with std::less | 7.88 | ms/sort |
 | sort | sort 200k int with lambda | 7.93 | ms/sort |
 | sort | sort 200k int with function pointer | 11.3 | ms/sort |
 | facts | sizeof(std::string) | 32.0 | B |
