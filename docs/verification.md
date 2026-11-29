@@ -13,6 +13,7 @@
 | 性能主张有实测 | 6 组 suite、27 个测量 | [benchmarks.md](benchmarks.md) | `python scripts/bench.py` |
 | 静态检查干净 | 0 warning（8 个实现文件） | `.clang-tidy` | `clang-tidy -p build-clang labs/*/src/*.cpp` |
 | 文档没有死链 | 0 broken（全部相对链接） | 本仓库 `scripts/verify.py` 的 `link-check` 步骤 | `python scripts/verify.py` |
+| 格式统一 | `format.py --check` 通过（clang-format 17） | `scripts/format.py` + CI `format` job | `python scripts/format.py --check` |
 | 手动内存管理无泄漏/UB | ASan + UBSan job 通过 | `.github/workflows/ci.yml` | 见 CI 的 `sanitizers` job |
 | 无容器/迭代器误用 | `_GLIBCXX_DEBUG` 下 9/9 通过 | CI `debug-iterators` job | `python scripts/verify.py --full` |
 

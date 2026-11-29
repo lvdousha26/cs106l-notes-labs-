@@ -136,6 +136,7 @@ cs106l-notes-labs/
 | 静态检查 | `.clang-tidy` 精选检查集，0 warning | `clang-tidy -p build-clang labs/*/src/*.cpp` |
 | 覆盖率 | 99.2% 行覆盖（只统计实验实现） | `python scripts/coverage.py` |
 | 性能数字 | 6 组基准、27 个测量，可重新生成 | `python scripts/bench.py` |
+| 格式 | clang-format 17 + Markdown 规范化，`--check` 通过 | `python scripts/format.py --check` |
 | 文档 | 全部相对链接无死链 | `python scripts/verify.py` |
 
 ```bash

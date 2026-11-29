@@ -42,6 +42,20 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.cxx == 'g++'
         run: ./build/bench/cs106l_bench --filter facts
 
+  format:
+    name: ubuntu / formatting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned to the version used locally, so the check cannot flip red just
+      # because a newer clang-format changed a line-breaking heuristic.
+      - name: Install clang-format
+        run: pip install clang-format==17.0.6
+
+      - name: Check C++ and Markdown formatting
+        run: python3 scripts/format.py --check
+
   sanitizers:
     name: ubuntu / asan + ubsan
     runs-on: ubuntu-latest
