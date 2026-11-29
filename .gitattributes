@@ -10,3 +10,6 @@
 *.jpg binary
 *.pdf binary
 *.xmind binary
+
+# The lab02 sample log deliberately contains one CRLF line; keep its bytes.
+labs/lab02-streams/data/sample.log -text
