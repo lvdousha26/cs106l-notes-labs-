@@ -1,5 +1,6 @@
 #include "bank.hpp"
 
+#include <limits>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -57,6 +58,12 @@ TEST(Money, Formatting) {
   CHECK_EQ(Money(1234).to_string(), "CNY 12.34");
   CHECK_EQ(Money(-5).to_string(), "-CNY 0.05");
   CHECK_EQ(Money(-1234).to_string(), "-CNY 12.34");
+}
+
+TEST(Money, FormattingHandlesTheMinimumValue) {
+  // -LLONG_MIN is not representable; a naive `-cents_` here is signed overflow (UB).
+  const Money smallest(std::numeric_limits<long long>::min());
+  CHECK_EQ(smallest.to_string(), "-CNY 92233720368547758.08");
 }
 
 TEST(Money, StreamOperatorMatchesToString) {

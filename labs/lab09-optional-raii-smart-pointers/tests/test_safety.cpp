@@ -109,6 +109,11 @@ TEST(Raii, TempFileMoveTransfersOwnership) {
   CHECK(!std::filesystem::exists(second));
 }
 
+TEST(Raii, TempFileThrowsWhenPathIsNotWritable) {
+  CHECK_THROWS(TempFile("lab09_missing_dir/note.txt", "x"), std::runtime_error);
+  CHECK(!std::filesystem::exists("lab09_missing_dir/note.txt"));
+}
+
 TEST(Raii, FileHandleThrowsForMissingFile) {
   CHECK_THROWS(FileHandle("lab09_does_not_exist_12345.txt"), std::runtime_error);
 }

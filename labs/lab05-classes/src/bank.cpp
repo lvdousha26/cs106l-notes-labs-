@@ -9,7 +9,10 @@ namespace cs106l {
 
 std::string Money::to_string() const {
   const bool negative = cents_ < 0;
-  const long long magnitude = negative ? -cents_ : cents_;
+  // -LLONG_MIN overflows, so compute the magnitude in unsigned arithmetic.
+  const unsigned long long magnitude =
+      negative ? static_cast<unsigned long long>(-(cents_ + 1)) + 1ULL
+               : static_cast<unsigned long long>(cents_);
 
   std::ostringstream os;
   if (negative) os << '-';

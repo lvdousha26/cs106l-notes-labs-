@@ -70,9 +70,15 @@ int get_or_default(const std::map<std::string, int>& values, const std::string& 
 
 TempFile::TempFile(std::string path, std::string contents) : path_(std::move(path)) {
   std::ofstream out(path_, std::ios::binary | std::ios::trunc);
-  if (!out) throw std::runtime_error("TempFile: cannot create " + path_);
-  out.write(contents.data(), static_cast<std::streamsize>(contents.size()));
-  if (!out) throw std::runtime_error("TempFile: cannot write " + path_);
+  if (out) out.write(contents.data(), static_cast<std::streamsize>(contents.size()));
+  if (!out) {
+    // The object is not constructed yet, so the destructor will not run:
+    // clean up here or a half-written file leaks.
+    const std::string message = "TempFile: cannot create or write " + path_;
+    out.close();
+    remove_file();
+    throw std::runtime_error(message);
+  }
 }
 
 TempFile::~TempFile() { remove_file(); }
