@@ -30,6 +30,14 @@ OUT_DOC = ROOT / "docs" / "coverage.md"
 LOG_DIR = ROOT / "logs"
 
 
+def display(path: Path) -> str:
+    """Path relative to the repo when possible, absolute otherwise."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def run(command: list[str], log_path: Path, check: bool = True) -> subprocess.CompletedProcess:
     print("$ " + " ".join(command), flush=True)
     completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
@@ -189,7 +197,7 @@ def main() -> int:
     LOG_DIR.mkdir(exist_ok=True)
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     log_path = LOG_DIR / f"coverage-{stamp}.log"
-    print(f"log: {log_path.relative_to(ROOT)}")
+    print(f"log: {display(log_path)}")
 
     if not args.no_build:
         configure(log_path)
@@ -201,7 +209,7 @@ def main() -> int:
     args.out.write_text(render(results), encoding="utf-8", newline="\n")
     covered = sum(c for c, _ in results.values())
     total = sum(i for _, i in results.values())
-    print(f"wrote {args.out.relative_to(ROOT)}: {covered}/{total} lines "
+    print(f"wrote {display(args.out)}: {covered}/{total} lines "
           f"({100.0 * covered / total:.1f}%)")
     return 0
 

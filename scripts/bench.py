@@ -51,6 +51,14 @@ COMPARISONS = [
 ]
 
 
+def display(path: Path) -> str:
+    """Path relative to the repo when possible, absolute otherwise."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def log(message: str) -> None:
     print(message, flush=True)
 
@@ -204,7 +212,7 @@ def main() -> int:
     LOG_DIR.mkdir(exist_ok=True)
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     log_path = LOG_DIR / f"bench-{stamp}.log"
-    log(f"log: {log_path.relative_to(ROOT)}")
+    log(f"log: {display(log_path)}")
 
     if not args.no_build:
         build(log_path)
@@ -223,7 +231,7 @@ def main() -> int:
     document = render(rows, env, args.quick)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(document, encoding="utf-8", newline="\n")
-    log(f"wrote {args.out.relative_to(ROOT)} ({len(rows)} measurements)")
+    log(f"wrote {display(args.out)} ({len(rows)} measurements)")
     log(f"env: {env}")
     return 0
 

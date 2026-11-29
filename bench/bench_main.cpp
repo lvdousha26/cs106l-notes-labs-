@@ -503,10 +503,8 @@ int main(int argc, char** argv) {
     return true;
   };
 
-  if (want("sequence")) {
-    BenchSequenceTraversal();
-    BenchFrontInsertion();
-  }
+  if (want("sequence")) BenchSequenceTraversal();
+  if (want("front-insert")) BenchFrontInsertion();
   if (want("lookup")) BenchLookup();
   if (want("growth")) BenchVectorGrowth();
   if (want("noexcept-move")) BenchNoexceptMove();
