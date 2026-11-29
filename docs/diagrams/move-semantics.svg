@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="移动语义：移动前 a 拥有堆缓冲区，移动后 b 接管同一块缓冲区，a 被置空">
+  <rect width="680" height="340" fill="#ffffff"/>
+  <defs>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="28" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#111827">移动 = 转移指针，而不是复制字节</text>
+  <text x="24" y="48" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#6b7280">std::move(a) 本身不移动任何东西；真正的转移发生在 String 的移动构造函数里</text>
+
+  <!-- before -->
+  <text x="40" y="86" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="600" fill="#374151">移动前</text>
+
+  <rect x="40" y="100" width="150" height="66" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="56" y="124" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="#1e3a8a">String a</text>
+  <text x="56" y="142" font-family="ui-monospace, monospace" font-size="11" fill="#1e40af">data_ = 0x7ffd…</text>
+  <text x="56" y="157" font-family="ui-monospace, monospace" font-size="11" fill="#1e40af">size_ = 5</text>
+
+  <path d="M190 133 L236 133" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#arrowHead)"/>
+
+  <rect x="240" y="106" width="170" height="54" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="325" y="128" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#78350f">h e l l o \0</text>
+  <text x="325" y="148" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#92400e">堆内存（只有这一块）</text>
+
+  <rect x="470" y="100" width="150" height="66" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-dasharray="4 3"/>
+  <text x="486" y="124" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="#6b7280">String b</text>
+  <text x="486" y="142" font-family="ui-monospace, monospace" font-size="11" fill="#9ca3af">data_ = nullptr</text>
+  <text x="486" y="157" font-family="ui-monospace, monospace" font-size="11" fill="#9ca3af">size_ = 0</text>
+
+  <!-- after -->
+  <text x="40" y="212" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="600" fill="#374151">移动后（String b = std::move(a);）</text>
+
+  <rect x="40" y="226" width="150" height="66" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-dasharray="4 3"/>
+  <text x="56" y="250" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="#6b7280">String a</text>
+  <text x="56" y="268" font-family="ui-monospace, monospace" font-size="11" fill="#9ca3af">data_ = nullptr</text>
+  <text x="56" y="283" font-family="ui-monospace, monospace" font-size="11" fill="#9ca3af">size_ = 0</text>
+
+  <path d="M190 259 L236 259" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+  <text x="213" y="276" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#9ca3af">无指向</text>
+
+  <rect x="240" y="232" width="170" height="54" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="325" y="254" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#78350f">h e l l o \0</text>
+  <text x="325" y="274" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#92400e">地址不变，零字节拷贝</text>
+
+  <path d="M470 259 L416 259" stroke="#2563eb" stroke-width="1.5" fill="none" marker-end="url(#arrowHead)"/>
+
+  <rect x="470" y="226" width="150" height="66" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="486" y="250" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="#1e3a8a">String b</text>
+  <text x="486" y="268" font-family="ui-monospace, monospace" font-size="11" fill="#1e40af">data_ = 0x7ffd…</text>
+  <text x="486" y="283" font-family="ui-monospace, monospace" font-size="11" fill="#1e40af">size_ = 5</text>
+
+  <text x="24" y="322" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#374151">源对象必须被置为「有效但为空」：否则两个对象析构时会对同一块内存 delete[] 两次。</text>
+</svg>

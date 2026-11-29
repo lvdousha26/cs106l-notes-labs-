@@ -56,6 +56,11 @@ std::list<int> l;
 for (int i = 0; i < 1000; ++i) l.push_back(i);   // 每个节点一次分配，遍历时跳内存
 ```
 
+> **实测**（本机数据，脚本见 [`docs/benchmarks.md`](../docs/benchmarks.md)）：
+> 遍历 200 万个 `int`，`vector` 0.27 ns/元素、`list` 7.73 ns/元素；
+> 2 万次头部插入，`deque` 0.74 ns/次、`list` 36.7 ns/次、`vector` 576 ns/次。
+> 数量级差距不是「实现细节」，而是选型决策。
+
 ### `push_back` vs `emplace_back`
 
 ```cpp

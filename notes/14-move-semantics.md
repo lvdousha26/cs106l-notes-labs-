@@ -73,6 +73,8 @@ class Buffer {
 移动的本质是**转移资源所有权**：把指针/句柄复制过来，把源对象置为安全的空状态。
 复杂度 O(1)，而深拷贝是 O(n)。
 
+![移动语义：转移指针而不是复制字节](../docs/diagrams/move-semantics.svg)
+
 ### 移后状态
 
 标准只保证「有效但未指定」（valid but unspecified）：对象可以析构、可以赋值、

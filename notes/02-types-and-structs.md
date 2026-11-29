@@ -205,6 +205,11 @@ static_assert(alignof(double) == 8);   // 常见平台上
 
 这也是为什么「把 `struct` 直接 `memcpy` 到文件再读回来」不可移植：填充字节的内容未定义。
 
+![结构体填充与对齐](../docs/diagrams/object-layout.svg)
+
+> 三种写法的成员完全相同，`sizeof` 也都是 8——差别只在填充的位置。这也是为什么「把结构体整体
+> `memcpy` 到文件再读回来」不可移植：填充字节的内容是未指定的。
+
 ## 陷阱
 
 - `char` 的符号性由实现决定；处理字节用 `unsigned char` 或 `std::uint8_t`。

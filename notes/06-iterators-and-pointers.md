@@ -67,6 +67,8 @@ static_assert(std::is_same_v<
 算法靠 `iterator_category` 选择实现：`std::distance` 对随机访问迭代器直接相减，
 对其他类别则循环 `++` 计数——这就是为什么对 `list` 调 `distance` 是 O(n)。
 
+![迭代器类别与可用算法](../docs/diagrams/iterator-hierarchy.svg)
+
 ## 指针就是迭代器
 
 ```cpp

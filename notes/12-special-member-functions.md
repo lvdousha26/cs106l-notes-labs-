@@ -151,6 +151,10 @@ String& operator=(String&& other) noexcept {
 2. **源对象必须保持可析构**：把指针置空，不能让它指向已转移的内存；
 3. **自移动赋值要防**：`s = std::move(s)` 虽然少见，但不防就是双重释放。
 
+> **实测**：`std::vector` 扩容 10 万次 `emplace_back`，移动构造标 `noexcept` 时
+> 167 ns/元素，不标时 356 ns/元素——后者在扩容时执行的是**拷贝**。
+> 数据与复现脚本见 [`docs/benchmarks.md`](../docs/benchmarks.md) 的 `noexcept-move` 组。
+
 ## `= default` 与 `= delete`
 
 ```cpp

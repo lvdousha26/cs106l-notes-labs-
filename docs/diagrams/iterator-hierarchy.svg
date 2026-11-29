@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" role="img" aria-label="迭代器类别层级：input、forward、bidirectional、random access、contiguous，以及对应的算法要求">
+  <rect width="680" height="400" fill="#ffffff"/>
+  <text x="24" y="28" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600" fill="#111827">迭代器类别：能力越强，能用的算法越多</text>
+  <text x="24" y="48" font-family="ui-sans-serif, sans-serif" font-size="12" fill="#6b7280">箭头方向 = 能力递增。算法只要求它需要的最低档能力；档位越高，能用的算法越多。</text>
+
+  <!-- boxes -->
+  <g>
+    <rect x="40" y="70" width="300" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="92" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#111827">input_iterator</text>
+    <text x="58" y="110" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#6b7280">单遍读、*it、++it　例：istream_iterator</text>
+
+    <rect x="40" y="140" width="300" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="162" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#111827">forward_iterator</text>
+    <text x="58" y="180" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#6b7280">可多遍遍历　例：forward_list、自定义范围</text>
+
+    <rect x="40" y="210" width="300" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="58" y="232" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#111827">bidirectional_iterator</text>
+    <text x="58" y="250" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#6b7280">--it　例：list、map、set</text>
+
+    <rect x="40" y="280" width="300" height="52" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="58" y="302" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#1e3a8a">random_access_iterator</text>
+    <text x="58" y="320" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#1e40af">it + n、it[n]、it &lt; j　例：vector、deque、指针</text>
+
+    <rect x="40" y="350" width="300" height="40" rx="8" fill="#ecfdf5" stroke="#059669"/>
+    <text x="58" y="368" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#065f46">contiguous_iterator</text>
+    <text x="58" y="383" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#047857">内存连续，可构造 std::span　例：vector、array、string</text>
+  </g>
+
+  <!-- arrows between boxes -->
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+    <path d="M190 122 L190 138" marker-end="url(#arrow)"/>
+    <path d="M190 192 L190 208" marker-end="url(#arrow)"/>
+    <path d="M190 262 L190 278" marker-end="url(#arrow)"/>
+    <path d="M190 332 L190 348" marker-end="url(#arrow)"/>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- what each level unlocks -->
+  <g font-family="ui-sans-serif, sans-serif" font-size="12">
+    <text x="380" y="66" fill="#6b7280" font-weight="600">这一档起才可用的算法</text>
+
+    <rect x="380" y="76" width="270" height="40" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+    <text x="392" y="94" fill="#111827">find / count / accumulate</text>
+    <text x="392" y="109" fill="#6b7280" font-size="11">只读一遍即可</text>
+
+    <rect x="380" y="146" width="270" height="40" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+    <text x="392" y="164" fill="#111827">search / adjacent_find / rotate</text>
+    <text x="392" y="179" fill="#6b7280" font-size="11">需要保存位置、再次经过</text>
+
+    <rect x="380" y="216" width="270" height="40" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+    <text x="392" y="234" fill="#111827">reverse / prev / stable_partition</text>
+    <text x="392" y="249" fill="#6b7280" font-size="11">需要后退</text>
+
+    <rect x="380" y="286" width="270" height="40" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="392" y="304" fill="#1e3a8a" font-weight="600">sort / nth_element / lower_bound</text>
+    <text x="392" y="319" fill="#1e40af" font-size="11">需要 O(1) 跳到任意位置</text>
+
+    <rect x="380" y="356" width="270" height="34" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="392" y="377" fill="#065f46">data() / std::span / memcpy</text>
+  </g>
+
+  <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3">
+    <path d="M340 96 L378 96"/>
+    <path d="M340 166 L378 166"/>
+    <path d="M340 236 L378 236"/>
+    <path d="M340 306 L378 306"/>
+    <path d="M340 370 L378 370"/>
+  </g>
+</svg>
