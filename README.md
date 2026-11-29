@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/lvdousha26/cs106l-notes-labs-/actions/workflows/ci.yml/badge.svg)](https://github.com/lvdousha26/cs106l-notes-labs-/actions/workflows/ci.yml)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C)
-![tests](https://img.shields.io/badge/tests-99%20cases-success)
+![tests](https://img.shields.io/badge/tests-101%20cases-success)
 ![coverage](https://img.shields.io/badge/line%20coverage-99.2%25-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
@@ -25,7 +25,7 @@
 | | 做法 | 你能验证的方式 |
 |---|------|----------------|
 | **对齐真实课表** | 按 2026 Fall 官方 16 讲逐讲编号，第 13 讲停课就留空，不凑数 | 对照[课程主页](https://web.stanford.edu/class/cs106l/)的 schedule |
-| **每个知识点都能跑** | 9 个实验，99 个用例，`ctest` 一条命令全绿 | `ctest --test-dir build` |
+| **每个知识点都能跑** | 9 个实验，101 个用例，`ctest` 一条命令全绿 | `ctest --test-dir build` |
 | **每个性能说法都有实测** | 6 组微基准、27 个测量，数字由脚本重新生成 | `python scripts/bench.py` |
 | **自我审计** | 覆盖率、静态检查、死链检查、一次 CI 失败的复盘都写进文档 | `python scripts/verify.py --full` |
 
@@ -36,7 +36,7 @@ git clone git@github.com:lvdousha26/cs106l-notes-labs-.git
 cd cs106l-notes-labs
 
 cmake -S . -B build && cmake --build build -j     # 编译 9 个实验 + 基准
-ctest --test-dir build --output-on-failure        # 99 个用例
+ctest --test-dir build --output-on-failure        # 101 个用例
 python scripts/verify.py --full                   # 链接 + 双编译器 + clang-tidy + 基准冒烟
 ```
 
@@ -51,10 +51,10 @@ g++ -std=c++20 -Wall -Wextra -Wpedantic -I labs/lab02-streams/include \
 
 | 指标 | 数值 |
 |------|------|
-| 讲义笔记 | **16 篇**，约 4,220 行（含速查表与 20 条常见误解） |
-| 实验 | **9 个**，99 个测试用例，9 个 CTest 套件 |
-| 代码 | 约 4,150 行 C++20，两套编译器 `-Werror` 零警告 |
-| 行覆盖率 | **99.2%**（488 / 492 行，见 [`docs/coverage.md`](docs/coverage.md)） |
+| 讲义笔记 | **16 篇**，约 4,260 行（含速查表与 20 条常见误解） |
+| 实验 | **9 个**，101 个测试用例，9 个 CTest 套件 |
+| 代码 | 约 4,170 行 C++20，两套编译器 `-Werror` 零警告 |
+| 行覆盖率 | **99.2%**（494 / 498 行，见 [`docs/coverage.md`](docs/coverage.md)） |
 | 微基准 | 6 组 suite、27 个测量（见 [`docs/benchmarks.md`](docs/benchmarks.md)） |
 | 图表 | 4 张手绘 SVG，直接嵌在对应笔记里 |
 | 文档死链 | 0（`scripts/verify.py` 的 link-check） |
@@ -130,8 +130,9 @@ cs106l-notes-labs/
 | 关卡 | 标准 | 命令 |
 |------|------|------|
 | 构建 | GCC 13 / Clang 17，`-Wall -Wextra -Wpedantic` + `-Werror` | `python scripts/verify.py --full` |
-| 测试 | 9 套件 / 99 用例全绿 | `ctest --test-dir build` |
+| 测试 | 9 套件 / 101 用例全绿 | `ctest --test-dir build` |
 | 内存安全 | ASan + UBSan（CI `sanitizers` job） | `cmake -S . -B build-asan -DCS106L_SANITIZE=ON` |
+| 容器误用 | `_GLIBCXX_DEBUG` + `_GLIBCXX_ASSERTIONS` 全量测试 | `python scripts/verify.py --full` |
 | 静态检查 | `.clang-tidy` 精选检查集，0 warning | `clang-tidy -p build-clang labs/*/src/*.cpp` |
 | 覆盖率 | 99.2% 行覆盖（只统计实验实现） | `python scripts/coverage.py` |
 | 性能数字 | 6 组基准、27 个测量，可重新生成 | `python scripts/bench.py` |

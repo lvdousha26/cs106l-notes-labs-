@@ -258,10 +258,11 @@ std::cin.tie(nullptr);              // 解除 cin/cout 绑定，避免每次读�
 <details>
 <summary>1. 为什么 <code>while (!in.eof()) { getline(in, line); use(line); }</code> 会多处理一次？</summary>
 
-`getline` 读到文件末尾时，先成功返回最后一行并置 `eofbit`，下一轮循环判断 `!eof()` 已经为 false，
-所以不会多跑。真正多跑的是 `while (!in.eof()) { in >> x; use(x); }`：最后一次 `>>` 失败时
-既没有读到值，`eofbit` 也可能没置位（取决于输入），于是循环继续、反复用旧值。
-标准写法是把读取放进循环条件：`while (in >> x) use(x);`。
+`getline` 读到文件末尾时，先成功返回最后一行（并置 `eofbit`），下一轮条件 `!eof()` 为 false，
+所以 `getline` 版本不会多跑。真正多跑一轮的是 `while (!in.eof()) { in >> x; use(x); }`：
+输入耗尽时 `>>` 失败、置 `failbit`，但**循环体已经执行完了**——`use` 拿到的是上一次的值
+（或 C++11 起的 0），然后条件才看到 `eof` 并退出。
+标准写法把读取放进条件：`while (in >> x) use(x);`。
 </details>
 
 <details>

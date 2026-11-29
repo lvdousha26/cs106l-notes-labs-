@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOG_DIR = ROOT / "logs"
 BUILD = ROOT / "build"
 BUILD_CLANG = ROOT / "build-clang"
+BUILD_STLDEBUG = ROOT / "build-stldebug"
 
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 FENCE = re.compile(r"```.*?```", re.S)
@@ -106,7 +107,8 @@ def check_links(reporter: Reporter) -> tuple[bool, str]:
     return True, f"{checked} relative links OK"
 
 
-def configure(build_dir: Path, reporter: Reporter, compiler: str | None = None) -> None:
+def configure(build_dir: Path, reporter: Reporter, compiler: str | None = None,
+              extra: list[str] | None = None) -> None:
     if (build_dir / "CMakeCache.txt").exists():
         return
     command = ["cmake", "-S", str(ROOT), "-B", str(build_dir), "-DCMAKE_BUILD_TYPE=Debug",
@@ -115,11 +117,18 @@ def configure(build_dir: Path, reporter: Reporter, compiler: str | None = None) 
         command[1:1] = ["-G", "MinGW Makefiles"]
     if compiler:
         command.append(f"-DCMAKE_CXX_COMPILER={compiler}")
+    command.extend(extra or [])
     run(command, reporter)
 
 
 def build_and_test(build_dir: Path, reporter: Reporter, label: str) -> tuple[bool, str]:
-    configure(build_dir, reporter, None if label == "gcc" else "clang++")
+    extra = None
+    compiler = None
+    if label == "clang":
+        compiler = "clang++"
+    elif label == "stldebug":
+        extra = ["-DCMAKE_CXX_FLAGS_DEBUG=-g -D_GLIBCXX_DEBUG -D_GLIBCXX_ASSERTIONS"]
+    configure(build_dir, reporter, compiler, extra)
     built = run(["cmake", "--build", str(build_dir), "--parallel"], reporter)
     if built.returncode != 0:
         return False, "build failed"
@@ -184,6 +193,8 @@ def main() -> int:
         if args.full:
             ok, detail = build_and_test(BUILD_CLANG, reporter, "clang")
             reporter.step("build+test (clang, -Werror)", ok, detail)
+            ok, detail = build_and_test(BUILD_STLDEBUG, reporter, "stldebug")
+            reporter.step("build+test (_GLIBCXX_DEBUG)", ok, detail)
             ok, detail = tidy(reporter)
             reporter.step("clang-tidy", ok, detail)
             ok, detail = bench_smoke(reporter)

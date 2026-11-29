@@ -88,8 +88,9 @@ void f() {
 }   // 离开作用域时打印 cleanup
 ```
 
-C++23 有 `std::experimental::scope_exit` / `std::scope_exit`（视实现），
-原理完全相同：把清理动作放进一个栈对象的析构里。
+截至 C++23，标准库**还没有** `scope_exit`；Library Fundamentals TS v3 提供了
+`std::experimental::scope_exit`（头文件 `<experimental/scope>`，GCC/Clang 的 libstdc++/libc++
+都能用）。原理完全相同：把清理动作放进一个栈对象的析构里。
 
 ## `unique_ptr`：独占所有权
 

@@ -32,8 +32,23 @@ class Widget {
 | 任意构造函数 | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 析构函数 | ✅ | — | ✅ | ✅ | ❌ | ❌ |
 | 拷贝构造 或 拷贝赋值 | ✅ | ✅ | — | ✅ | ❌ | ❌ |
-| 移动构造 或 移动赋值 | ✅ | ✅ | ❌ | ❌ | — | ✅ |
+| 移动构造 | ✅ | ✅ | ❌ | ❌ | — | ❌ |
+| 移动赋值 | ✅ | ✅ | ❌ | ❌ | ❌ | — |
 | `= delete` 某个 | 按上表 | | | | | |
+
+本机用一个计数成员的类把六种情况都跑了一遍（`g++ -std=c++20`），结果与上表一致：
+
+```text
+无声明          move-ctor: moves=1 | move-assign: moves=1
+声明析构        move-ctor: copies=1 | move-assign: copies=1
+声明拷贝构造    move-ctor: copies=1 | move-assign: copies=1
+声明拷贝赋值    move-ctor: copies=1 | move-assign: copies=1
+声明移动构造    move-ctor: moves=1  | move-assign: deleted
+声明移动赋值    move-ctor: deleted
+```
+
+注意「声明移动构造」那一行：移动赋值不是「退化成拷贝」，而是**被删除**——
+因为拷贝操作也一起没了，`c = std::move(b)` 会直接编译失败。
 
 两条容易记错：
 

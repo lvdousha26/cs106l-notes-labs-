@@ -100,7 +100,16 @@ max_of<double>(3, 7.0);   // 显式指定后，3 才被转换成 double
 
 ```cpp
 class Cache {
-  int get() const { return loaded_ ? value_ : (loaded_ = true, value_ = load()); }
+ public:
+  int get() const {
+    if (!loaded_) {
+      value_ = load();      // 修改 mutable 成员：const 成员函数里合法
+      loaded_ = true;
+    }
+    return value_;
+  }
+
+ private:
   mutable bool loaded_ = false;
   mutable int value_ = 0;
 };
@@ -154,8 +163,9 @@ switch (level) {
 }   // 不加 default：新增枚举值时 -Wswitch 立刻报错
 ```
 
-> 证据：`lab01`/`lab09` 的 `to_string` 都写了 `default` 返回 `"?"`/`"UNKNOWN"`，
-> 因此覆盖率停在 97%/98.8%——那几行是**防御性代码**，不是遗漏的测试。
+> 证据：本仓库的 `to_string(LogLevel)` 为了演示**保留了** `default`，代价是那一行永远不执行——
+> `safety.cpp` 98.9%、`card.cpp` 97.3% 的缺口正是这些 `default` 分支。这不是漏测，
+> 而是「写了 `default` 就要接受编译器不再提醒你」的具体代价。
 
 ## 14. 拷贝赋值「先 delete 再 new」也可以
 

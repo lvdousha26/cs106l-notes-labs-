@@ -8,12 +8,13 @@
 | 主张 | 数值 / 状态 | 证据 | 复现 |
 |------|-------------|------|------|
 | 代码能编译，且零警告 | GCC 13.2 / Clang 17.0，`-Werror` | 本地两套工具链全量构建 | `python scripts/verify.py --full` |
-| 行为正确 | **99 个用例 / 9 个套件全绿** | `ctest` | `cmake --build build && ctest --test-dir build` |
-| 关键路径被覆盖 | **99.2%**（488 / 492 行） | [coverage.md](coverage.md) | `python scripts/coverage.py` |
+| 行为正确 | **101 个用例 / 9 个套件全绿** | `ctest` | `cmake --build build && ctest --test-dir build` |
+| 关键路径被覆盖 | **99.2%**（494 / 498 行） | [coverage.md](coverage.md) | `python scripts/coverage.py` |
 | 性能主张有实测 | 6 组 suite、27 个测量 | [benchmarks.md](benchmarks.md) | `python scripts/bench.py` |
 | 静态检查干净 | 0 warning（8 个实现文件） | `.clang-tidy` | `clang-tidy -p build-clang labs/*/src/*.cpp` |
 | 文档没有死链 | 0 broken（全部相对链接） | 本仓库 `scripts/verify.py` 的 `link-check` 步骤 | `python scripts/verify.py` |
 | 手动内存管理无泄漏/UB | ASan + UBSan job 通过 | `.github/workflows/ci.yml` | 见 CI 的 `sanitizers` job |
+| 无容器/迭代器误用 | `_GLIBCXX_DEBUG` 下 9/9 通过 | CI `debug-iterators` job | `python scripts/verify.py --full` |
 
 > 覆盖率只统计 `labs/*/src/*.cpp`。未覆盖的 4 行是 `switch` 的 `return "?"` / `return "UNKNOWN"`
 > 防御分支——对 `enum class` 而言不可达，删掉会破坏 `-Wreturn-type`。
@@ -40,11 +41,11 @@ CI 覆盖 Linux（GCC、Clang）与 macOS（Clang）。Windows/MSVC 未在本仓
 | lab02 Streams | 8 | 100% | CRLF 行尾、注释行仍占行号、最后一行无换行也能读到 |
 | lab03 容器 | 8 | 100% | 非法输入抛 `invalid_argument` 且消息含行号、平分按名字排序 |
 | lab04 迭代器 | 12 | 100% | 自定义迭代器满足 `iterator_traits`、`accumulate(IntRange(1,11))==55` |
-| lab05 类与运算符 | 13 | 100% | 转账失败后双方余额不变、`live_accounts` 归零、`2 * price` 可编译 |
+| lab05 类与运算符 | 14 | 100% | 转账失败后双方余额不变、`live_accounts` 归零、`2 * price` 可编译 |
 | lab06 类模板 | 12 | 头文件 | `Matrix(2,2,{1,2,3,4})` 推导为 `Matrix<int>`、const 访问返回 `const int&` |
 | lab07 Lambda | 9 | 100% | 按值捕获是快照、两个计数器互不影响、Top-K 平分按字母序 |
 | lab08 特殊成员函数 | 11 | 100% | 深拷贝独立、`s += s` 别名安全、`vector` 扩容 0 次拷贝 |
-| lab09 optional/RAII | 13 | 98.8% | `to_int(" 42")` 返回空、`TempFile` 离开作用域后文件消失、树只能移动 |
+| lab09 optional/RAII | 14 | 98.9% | `to_int(" 42")` 返回空、`TempFile` 离开作用域后文件消失、树只能移动 |
 
 ## 四、一次真实的失败记录（CI 首轮）
 
@@ -67,7 +68,7 @@ CI 覆盖 Linux（GCC、Clang）与 macOS（Clang）。Windows/MSVC 未在本仓
 2. **没有证明可移植到 MSVC。** 代码是标准 C++20，但没有在 MSVC 上跑过。
 3. **没有证明笔记覆盖了课程的每个细节。** 笔记是「按自己的理解重写」，不是逐字讲义。
 4. **覆盖率不等于正确性。** 99.2% 的行覆盖说明「几乎没有没跑过的代码」，
-   但边界条件、并发、异常安全仍然依赖 99 个用例的设计质量。
+   但边界条件、并发、异常安全仍然依赖 101 个用例的设计质量。
 
 ## 六、内容层面的自我订正
 

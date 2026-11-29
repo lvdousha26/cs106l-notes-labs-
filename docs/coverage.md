@@ -1,9 +1,9 @@
 # 行覆盖率
 
 > 由 `python scripts/coverage.py` 自动生成，请勿手改。
-> 最近一次运行：2026-11-29 23:29 ｜ 工具：gcov（GCC） ｜ 统计口径：`labs/*/src/*.cpp`
+> 最近一次运行：2026-11-29 23:47 ｜ 工具：gcov（GCC） ｜ 统计口径：`labs/*/src/*.cpp`
 
-**总计：488 / 492 行 = 99.2%**
+**总计：494 / 498 行 = 99.2%**
 
 | 文件 | 覆盖 | 行数 | 覆盖率 |
 |------|------|------|--------|
@@ -11,10 +11,10 @@
 | `labs/lab02-streams/src/streams_lab.cpp` | 65 | 65 | 100.0% |
 | `labs/lab03-containers/src/race_stats.cpp` | 52 | 52 | 100.0% |
 | `labs/lab04-iterators-and-algorithms/src/range_algorithms.cpp` | 40 | 40 | 100.0% |
-| `labs/lab05-classes/src/bank.cpp` | 48 | 48 | 100.0% |
+| `labs/lab05-classes/src/bank.cpp` | 50 | 50 | 100.0% |
 | `labs/lab07-functions-and-lambdas/src/search.cpp` | 25 | 25 | 100.0% |
 | `labs/lab08-special-member-functions/src/string.cpp` | 64 | 64 | 100.0% |
-| `labs/lab09-optional-raii-smart-pointers/src/safety.cpp` | 85 | 86 | 98.8% |
+| `labs/lab09-optional-raii-smart-pointers/src/safety.cpp` | 89 | 90 | 98.9% |
 
 ## 口径说明
 

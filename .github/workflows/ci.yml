@@ -64,6 +64,25 @@ jobs:
           UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
         run: ctest --test-dir build-asan --output-on-failure
 
+  debug-iterators:
+    name: ubuntu / _GLIBCXX_DEBUG
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: >
+          cmake -S . -B build-stldebug
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCS106L_WERROR=ON
+          -DCMAKE_CXX_FLAGS_DEBUG="-g -D_GLIBCXX_DEBUG -D_GLIBCXX_ASSERTIONS"
+
+      - name: Build
+        run: cmake --build build-stldebug --parallel
+
+      - name: Test
+        run: ctest --test-dir build-stldebug --output-on-failure
+
   coverage:
     name: ubuntu / line coverage
     runs-on: ubuntu-latest
