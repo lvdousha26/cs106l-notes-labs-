@@ -1,68 +1,92 @@
-# CS106L: Standard C++ — 笔记与实验
+<div align="center">
 
-> 一份跟随 **Stanford CS106L (2026 Fall)** 课表逐讲整理的 C++ 学习仓库：
-> 16 篇讲义笔记 + 9 个可编译、可测试的实验，全部代码在 C++20 下通过 `-Wall -Wextra -Wpedantic`。
+# CS106L: Standard C++ · 笔记与实验
 
-[CS106L](https://web.stanford.edu/class/cs106l/) 是 Stanford 的一门 1 学分课程，专门讲
-**现代 C++**（而不是 C 风格 C++）：类型系统、流、容器、迭代器、模板、类与特殊成员函数、
-移动语义、RAII 与智能指针。它的价值在于把「语法」讲成「设计」——为什么 C++ 要这样设计，
-以及这些设计如何影响你写出的代码。
+**把 Stanford CS106L（2026 Fall）的 16 讲写成 16 篇能读的笔记，把每个知识点写成 9 个能跑、能测、能测速的实验。**
 
-这个仓库是我自己的学习产物：
+[![CI](https://github.com/lvdousha26/cs106l-notes-labs-/actions/workflows/ci.yml/badge.svg)](https://github.com/lvdousha26/cs106l-notes-labs-/actions/workflows/ci.yml)
+![C++](https://img.shields.io/badge/C%2B%2B-20-00599C)
+![tests](https://img.shields.io/badge/tests-99%20cases-success)
+![coverage](https://img.shields.io/badge/line%20coverage-99.2%25-brightgreen)
+![license](https://img.shields.io/badge/license-MIT-blue)
 
-- `notes/` —— 每讲一篇笔记，重点不是抄 slides，而是**把 slides 背后的 why 讲清楚**，
-  并给出可以直接编译运行的最小示例、常见陷阱和自测题。
-- `labs/` —— 与讲次对应的 9 个实验。每题都有规格说明（README）、参考实现、demo 和单元测试，
-  可以用 `ctest` 一键验证。
+<!-- 如果重命名仓库，记得同步上面 CI badge 的两处 URL -->
 
-> 声明：本项目**不是** Stanford 官方材料，也不包含官方作业答案。实验题目为配合笔记自编，
-> 难度与课内 activity 相当；课件的版权归 Stanford CS106L 教学团队所有。
+</div>
 
----
+> An independent study repo for Stanford CS106L (Fall 2026): 16 Chinese lecture notes,
+> 9 tested labs, reproducible micro-benchmarks, 99.2% line coverage, and a one-command
+> verification script. Everything claimed here is backed by a command you can run.
+
+## 这个仓库有什么不同
+
+大多数课程笔记停在「把 slides 翻译一遍」。这个仓库想做四件事：
+
+| | 做法 | 你能验证的方式 |
+|---|------|----------------|
+| **对齐真实课表** | 按 2026 Fall 官方 16 讲逐讲编号，第 13 讲停课就留空，不凑数 | 对照[课程主页](https://web.stanford.edu/class/cs106l/)的 schedule |
+| **每个知识点都能跑** | 9 个实验，99 个用例，`ctest` 一条命令全绿 | `ctest --test-dir build` |
+| **每个性能说法都有实测** | 6 组微基准、27 个测量，数字由脚本重新生成 | `python scripts/bench.py` |
+| **自我审计** | 覆盖率、静态检查、死链检查、一次 CI 失败的复盘都写进文档 | `python scripts/verify.py --full` |
+
+## 30 秒上手
+
+```bash
+git clone git@github.com:lvdousha26/cs106l-notes-labs-.git
+cd cs106l-notes-labs
+
+cmake -S . -B build && cmake --build build -j     # 编译 9 个实验 + 基准
+ctest --test-dir build --output-on-failure        # 99 个用例
+python scripts/verify.py --full                   # 链接 + 双编译器 + clang-tidy + 基准冒烟
+```
+
+没有 CMake 也行：
+
+```bash
+g++ -std=c++20 -Wall -Wextra -Wpedantic -I labs/lab02-streams/include \
+    labs/lab02-streams/src/*.cpp labs/lab02-streams/tests/*.cpp common/*.cpp -o lab02
+```
+
+## 仓库数据
+
+| 指标 | 数值 |
+|------|------|
+| 讲义笔记 | **16 篇**，约 4,220 行（含速查表与 20 条常见误解） |
+| 实验 | **9 个**，99 个测试用例，9 个 CTest 套件 |
+| 代码 | 约 4,150 行 C++20，两套编译器 `-Werror` 零警告 |
+| 行覆盖率 | **99.2%**（488 / 492 行，见 [`docs/coverage.md`](docs/coverage.md)） |
+| 微基准 | 6 组 suite、27 个测量（见 [`docs/benchmarks.md`](docs/benchmarks.md)） |
+| 图表 | 4 张手绘 SVG，直接嵌在对应笔记里 |
+| 文档死链 | 0（`scripts/verify.py` 的 link-check） |
 
 ## 目录结构
 
 ```text
 cs106l-notes-labs/
-├── README.md
-├── CMakeLists.txt              # 顶层构建：C++20 + 严格告警 + CTest
-├── common/                     # 极简测试框架（无第三方依赖）
-│   ├── test_framework.hpp
-│   ├── test_framework.cpp
-│   └── test_main.cpp
-├── notes/                      # 16 篇讲义笔记
-│   ├── 00-cheatsheet.md        # 现代 C++ 速查表
-│   ├── 01-welcome.md
-│   ├── ...
-│   └── 16-raii-smart-pointers.md
-├── labs/                       # 9 个实验
-│   ├── lab01-types-and-structs/
-│   ├── lab02-streams/
-│   ├── ...
-│   └── lab09-optional-raii-smart-pointers/
-└── .github/workflows/ci.yml    # Linux/macOS × GCC/Clang 矩阵 + ASan
+├── notes/                    # 16 篇笔记（01–16，跳过停课的第 13 讲）
+│   ├── 00-cheatsheet.md      # 速查表：类型/容器/迭代器/特殊成员/UB 清单
+│   └── ...
+├── labs/                     # 9 个实验：规格 README + 实现 + demo + 测试
+│   └── lab0X-.../{README.md, include/, src/, tests/, main.cpp}
+├── bench/bench_main.cpp      # 微基准：容器、字符串、noexcept、排序、sizeof
+├── docs/
+│   ├── benchmarks.md         # 由 scripts/bench.py 生成，勿手改
+│   ├── coverage.md           # 由 scripts/coverage.py 生成，勿手改
+│   ├── myths.md              # 20 条常见误解 + 每条的反证
+│   ├── verification.md       # 质量证据链 + 一次 CI 失败复盘
+│   └── diagrams/*.svg        # 4 张手绘矢量图
+├── scripts/                  # bench.py / coverage.py / verify.py（都写 logs/）
+├── common/                   # ~150 行测试框架，零第三方依赖
+├── CMakeLists.txt            # C++20 + 严格告警 + CTest + ASan/覆盖率开关
+└── CMakePresets.json         # default / ci / asan / coverage / release
 ```
 
-每个 lab 的内部结构一致：
+## 课程地图
 
-```text
-labXX-topic/
-├── README.md          # 任务规格、思路提示、验收标准、思考题
-├── include/           # 头文件（接口即文档）
-├── src/               # 实现
-├── tests/             # 单元测试
-└── main.cpp           # 可直接运行的小 demo
-```
+`notes/` 严格按 2026 Fall 课表编号；「配套实验」是我按知识点搭配的。
 
----
-
-## 学习路线
-
-课表取自 2026 Fall 官方 schedule（共 16 讲，第 13 讲停课，第 8 周结课）。
-「对应实验」是我按知识点搭配的，不要求与讲次严格同步。
-
-| # | 主题 | 笔记 | 对应实验 |
-|---|------|------|----------|
+| # | 主题 | 笔记 | 实验 |
+|---|------|------|------|
 | 1 | Welcome! | [01](notes/01-welcome.md) | [lab01](labs/lab01-types-and-structs) |
 | 2 | Types & Structs | [02](notes/02-types-and-structs.md) | lab01 |
 | 3 | Initialization & References | [03](notes/03-initialization-and-references.md) | lab01 |
@@ -70,7 +94,7 @@ labXX-topic/
 | 5 | Containers | [05](notes/05-containers.md) | [lab03](labs/lab03-containers) |
 | 6 | Iterators & Pointers | [06](notes/06-iterators-and-pointers.md) | [lab04](labs/lab04-iterators-and-algorithms) |
 | 7 | Classes | [07](notes/07-classes.md) | [lab05](labs/lab05-classes) |
-| 8 | Class Templates & Const Correctness | [08](notes/08-class-templates-and-const.md) | [lab06](labs/lab06-class-templates) |
+| 8 | Class Templates & Const | [08](notes/08-class-templates-and-const.md) | [lab06](labs/lab06-class-templates) |
 | 9 | Function Templates | [09](notes/09-function-templates.md) | lab06 |
 | 10 | Functions & Lambdas | [10](notes/10-functions-and-lambdas.md) | [lab07](labs/lab07-functions-and-lambdas) |
 | 11 | Operator Overloading & Static | [11](notes/11-operator-overloading-and-static.md) | lab05 |
@@ -81,77 +105,77 @@ labXX-topic/
 | 16 | RAII, Smart Pointers & Building C++ Projects | [16](notes/16-raii-smart-pointers.md) | lab09 |
 | — | 速查表 | [00](notes/00-cheatsheet.md) | — |
 
+![迭代器类别与可用算法](docs/diagrams/iterator-hierarchy.svg)
+
 ### 实验一览
 
 | 实验 | 主题 | 覆盖讲次 | 核心考点 |
 |------|------|----------|----------|
-| [lab01](labs/lab01-types-and-structs) | 类型、结构体与值语义 | 2–3 | `enum class`、`optional`、`struct` vs `class` |
+| [lab01](labs/lab01-types-and-structs) | 类型、结构体与值语义 | 2–3 | `enum class`、`optional`、`struct` vs `class`、52 张牌全量往返 |
 | [lab02](labs/lab02-streams) | Streams 与文本解析 | 4 | 状态位、`getline`、CRLF、`stringstream` |
-| [lab03](labs/lab03-containers) | 容器选型与排行榜 | 5 | `vector`/`map`/`set` 的复杂度与失效 |
-| [lab04](labs/lab04-iterators-and-algorithms) | 迭代器与 STL 算法 | 6 | 手写 `input_iterator`、`iterator_traits` |
-| [lab05](labs/lab05-classes) | 类、封装与运算符重载 | 7, 11 | 不变式、`operator<=>`、`static` 计数 |
-| [lab06](labs/lab06-class-templates) | 类模板与 const 正确性 | 8–9 | 模板实例化、CTAD、const 重载 |
-| [lab07](labs/lab07-functions-and-lambdas) | 函数与 Lambda | 10 | 捕获语义、`mutable`、严格弱序 |
-| [lab08](labs/lab08-special-member-functions) | 特殊成员函数与移动 | 12, 14 | Rule of Five、`noexcept`、copy-and-swap |
-| [lab09](labs/lab09-optional-raii-smart-pointers) | optional、RAII 与智能指针 | 15–16 | RAII、`unique_ptr`/`shared_ptr`、所有权 |
+| [lab03](labs/lab03-containers) | 容器选型与排行榜 | 5 | `vector`/`map`/`set` 的复杂度、`set<pair>` 做有序索引 |
+| [lab04](labs/lab04-iterators-and-algorithms) | 迭代器与 STL 算法 | 6 | 手写 `input_iterator`、`iterator_traits`、erase-remove |
+| [lab05](labs/lab05-classes) | 类、封装与运算符重载 | 7, 11 | 不变式、`operator<=>`、`static` 计数、`explicit` |
+| [lab06](labs/lab06-class-templates) | 类模板与 const 正确性 | 8–9 | 模板实例化、CTAD、const 重载、header-only |
+| [lab07](labs/lab07-functions-and-lambdas) | 函数与 Lambda | 10 | 捕获语义、`mutable`、严格弱序、`partial_sort` |
+| [lab08](labs/lab08-special-member-functions) | 特殊成员函数与移动 | 12, 14 | Rule of Five、`noexcept`、别名安全、可观测的拷贝/移动次数 |
+| [lab09](labs/lab09-optional-raii-smart-pointers) | optional、RAII 与智能指针 | 15–16 | RAII、`unique_ptr`/`shared_ptr`、所有权树 |
 
----
+## 质量门
 
-## 构建与测试
+每一条都能在本地复现；[`docs/verification.md`](docs/verification.md) 记录了完整证据链，
+包括**首轮 CI 失败的真实原因**（clang 比 gcc 多出的 `-Wunused-lambda-capture` 与
+`-Wself-assign-overloaded`）。
 
-依赖：CMake ≥ 3.16、支持 C++20 的编译器（GCC ≥ 11 / Clang ≥ 14 / MSVC 19.30+）。
-
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build -j
-ctest --test-dir build --output-on-failure
-```
-
-跑单个实验的 demo：
-
-```bash
-./build/labs/lab02-streams/lab02_demo labs/lab02-streams/data/sample.log
-```
-
-只跑某个测试用例（支持前缀过滤）：
+| 关卡 | 标准 | 命令 |
+|------|------|------|
+| 构建 | GCC 13 / Clang 17，`-Wall -Wextra -Wpedantic` + `-Werror` | `python scripts/verify.py --full` |
+| 测试 | 9 套件 / 99 用例全绿 | `ctest --test-dir build` |
+| 内存安全 | ASan + UBSan（CI `sanitizers` job） | `cmake -S . -B build-asan -DCS106L_SANITIZE=ON` |
+| 静态检查 | `.clang-tidy` 精选检查集，0 warning | `clang-tidy -p build-clang labs/*/src/*.cpp` |
+| 覆盖率 | 99.2% 行覆盖（只统计实验实现） | `python scripts/coverage.py` |
+| 性能数字 | 6 组基准、27 个测量，可重新生成 | `python scripts/bench.py` |
+| 文档 | 全部相对链接无死链（当前 108 条） | `python scripts/verify.py` |
 
 ```bash
-./build/labs/lab02-streams/lab02_tests --filter streams
+# 预设构建（CMake >= 3.21）
+cmake --preset ci && cmake --build --preset ci && ctest --preset default
+cmake --preset asan && cmake --build --preset asan && ctest --preset asan
+cmake --preset coverage && cmake --build --preset coverage   # 然后 python scripts/coverage.py
 ```
 
-没有 CMake 也可以单独编译：
+## 笔记怎么读
 
-```bash
-g++ -std=c++20 -Wall -Wextra -Wpedantic -I labs/lab02-streams/include \
-    labs/lab02-streams/src/*.cpp labs/lab02-streams/tests/*.cpp common/*.cpp -o lab02
-```
+每篇固定五段，**从「这一讲想解决什么问题」开始**，而不是从语法开始：
 
-### 开启地址消毒器 / 未定义行为检查
+1. **这一讲想解决什么问题** —— 没有这个动机，后面的语法只是记忆负担；
+2. **核心概念** —— 带可编译的完整片段，不是伪代码；
+3. **图表** —— 结构体填充、迭代器层级、移动语义、RAII 生命周期；
+4. **陷阱** —— 每条都对应一个真实会踩的 bug（部分在实验里有反例测试）；
+5. **自测题** —— 折叠答案，先自己答再展开。
 
-```bash
-cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug -DCS106L_SANITIZE=ON
-cmake --build build-asan -j && ctest --test-dir build-asan --output-on-failure
-```
+配套读物：
 
-`-DCS106L_SANITIZE=ON` 会加上 `-fsanitize=address,undefined -fno-omit-frame-pointer`，
-用于验证实验里的手动内存管理（`lab08`）确实没有泄漏和 UB。
+- [`docs/myths.md`](docs/myths.md)：20 条「听起来合理但事实相反」的说法，每条给出反证；
+- [`docs/benchmarks.md`](docs/benchmarks.md)：`std::vector` 比 `std::list` 快多少、SSO 边界在哪、
+  `noexcept` 为什么值 2 倍性能；
+- [`docs/verification.md`](docs/verification.md)：这个仓库的证据链，以及它**没有**证明什么。
 
----
+## 环境要求
 
-## 笔记的写法约定
+- CMake ≥ 3.16（用 presets 需要 ≥ 3.21 + [Ninja](https://ninja-build.org/)）
+- GCC ≥ 11、Clang ≥ 14 或 MSVC 19.30+（C++20）
+- Python ≥ 3.9（只用于 `scripts/`，不影响构建）
 
-- 标准版本：以 **C++20** 为准，涉及 C++23/26 的地方会明确标注。
-- 所有代码片段都能过编译；关键片段在 `notes/` 里用完整函数体而不是伪代码。
-- 每篇笔记固定四段：**这一讲想解决什么问题 → 核心概念 → 陷阱（Pitfall）→ 自测题**。
-- 术语保留英文（`RAII`、`lvalue`、`copy elision`），因为查文档时你需要这些词。
+## 声明
 
-## 参考资源
+本项目**不是** Stanford 官方材料，也不包含官方作业答案。实验题目为配合笔记自编，难度与课内
+activity 相当；课件版权归 Stanford CS106L 教学团队所有。笔记中的错误与过度简化由我负责，
+欢迎 issue 指正。
 
-- 课程主页：<https://web.stanford.edu/class/cs106l/>
-- 课内 activity：<https://www.106l.com/>
-- 标准参考：<https://en.cppreference.com/w/>
-- 核心指南：<https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines>
-- 推荐书目：《Effective Modern C++》(Scott Meyers)、《C++ Primer》(Lippman)
+参考：[课程主页](https://web.stanford.edu/class/cs106l/) ·
+[课内 activity](https://www.106l.com/) · [cppreference](https://en.cppreference.com/) ·
+[C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
 
 ## License
 
