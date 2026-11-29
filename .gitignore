@@ -37,3 +37,6 @@ coverage/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# local run logs (scripts/*.py write here)
+logs/

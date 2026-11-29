@@ -12,6 +12,8 @@ endif()
 
 option(CS106L_SANITIZE "Build with AddressSanitizer + UBSan (GCC/Clang only)" OFF)
 option(CS106L_WERROR "Treat warnings as errors" OFF)
+option(CS106L_BUILD_BENCH "Build the micro-benchmark target" ON)
+option(CS106L_COVERAGE "Instrument with gcov for line coverage" OFF)
 
 # ---------------------------------------------------------------------------
 # A single interface target carries the warning flags for every lab, so all
@@ -40,6 +42,15 @@ if(CS106L_SANITIZE)
   endif()
 endif()
 
+if(CS106L_COVERAGE)
+  if(MSVC)
+    message(WARNING "CS106L_COVERAGE requires GCC or Clang; ignoring.")
+  else()
+    add_compile_options(--coverage -O0 -g)
+    add_link_options(--coverage)
+  endif()
+endif()
+
 enable_testing()
 
 # ---------------------------------------------------------------------------
@@ -50,3 +61,7 @@ target_include_directories(testfw PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/common)
 target_link_libraries(testfw PUBLIC cs106l_warnings)
 
 add_subdirectory(labs)
+
+if(CS106L_BUILD_BENCH)
+  add_subdirectory(bench)
+endif()

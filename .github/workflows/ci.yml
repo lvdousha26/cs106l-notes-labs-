@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: ${{ matrix.os }} / ${{ matrix.cxx }}
@@ -33,6 +36,12 @@ jobs:
       - name: Test
         run: ctest --test-dir build --output-on-failure
 
+      # Proves the benchmark target still compiles and runs; the numbers
+      # themselves are regenerated locally by scripts/bench.py.
+      - name: Benchmark smoke test
+        if: matrix.os == 'ubuntu-latest' && matrix.cxx == 'g++'
+        run: ./build/bench/cs106l_bench --filter facts
+
   sanitizers:
     name: ubuntu / asan + ubsan
     runs-on: ubuntu-latest
@@ -54,3 +63,46 @@ jobs:
         env:
           UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
         run: ctest --test-dir build-asan --output-on-failure
+
+  coverage:
+    name: ubuntu / line coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Measure coverage
+        run: python3 scripts/coverage.py
+
+      - name: Show summary
+        run: sed -n '1,12p' docs/coverage.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: docs/coverage.md
+
+  tidy:
+    name: ubuntu / clang-tidy (advisory)
+    runs-on: ubuntu-latest
+    # Advisory on purpose: a new clang-tidy release can add checks we have not
+    # triaged yet. Build + tests above are the blocking gates.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang-tidy
+        run: sudo apt-get update && sudo apt-get install -y clang-tidy
+
+      - name: Configure
+        run: cmake -S . -B build-clang -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang++
+
+      - name: Build (for compile_commands.json)
+        run: cmake --build build-clang --parallel
+
+      - name: Run clang-tidy
+        run: |
+          status=0
+          for f in labs/*/src/*.cpp common/test_framework.cpp bench/bench_main.cpp; do
+            clang-tidy -p build-clang --quiet "$f" || status=1
+          done
+          exit $status

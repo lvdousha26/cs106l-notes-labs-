@@ -1,0 +1,27 @@
+# A deliberately narrow check set: everything here is either a real bug class
+# (bugprone-*, clang-analyzer-*) or a measurable pessimisation (performance-*).
+# Stylistic families (readability-*, modernize-*) are opt-in per check, because
+# "make it auto" and "make it const" produce endless noise without changing
+# behaviour, and a noisy config gets ignored.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  clang-analyzer-*,
+  performance-*,
+  modernize-use-nullptr,
+  modernize-use-override,
+  modernize-use-default-member-init,
+  readability-container-size-empty,
+  readability-duplicate-include,
+  readability-uniqueptr-delete-release,
+  cppcoreguidelines-special-member-functions
+
+CheckOptions:
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: performance-move-const-arg.CheckTriviallyCopyableMove
+    value: "false"
+
+HeaderFilterRegex: '(labs|common|bench)/.*'
+FormatStyle: file
