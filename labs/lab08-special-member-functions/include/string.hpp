@@ -25,7 +25,7 @@ namespace cs106l {
 
 class String {
  public:
-  String() noexcept = default;
+  String() noexcept { ++live_; }
 
   // Not explicit: `String s = "hi";` is a natural conversion, and the
   // constructor allocates so it can throw std::bad_alloc.
