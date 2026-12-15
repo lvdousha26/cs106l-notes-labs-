@@ -162,6 +162,12 @@ TEST(StringOps, SwapIsNoexceptAndExchangesBuffers) {
 TEST(StringOps, LiveInstanceCounterBalances) {
   const long long before = String::live_instances();
   {
+    String empty;
+    String from_null(nullptr);
+    CHECK_EQ(String::live_instances(), before + 2);
+  }
+  CHECK_EQ(String::live_instances(), before);
+  {
     String a("a");
     String b = a;             // copy
     String c = std::move(b);  // move

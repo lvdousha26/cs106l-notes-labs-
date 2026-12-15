@@ -5,12 +5,11 @@
 
 namespace cs106l {
 
-String::String(const char* text) {
+String::String(const char* text) : String() {
   if (text == nullptr) return;  // nullptr is treated as the empty string
   size_ = std::strlen(text);
   data_ = new char[size_ + 1];
   std::memcpy(data_, text, size_ + 1);  // includes the '\0'
-  ++live_;
 }
 
 String::String(std::size_t count, char ch) : size_(count) {
